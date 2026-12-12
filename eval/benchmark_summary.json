@@ -1,0 +1,13 @@
+{
+  "status": "pending",
+  "reason": "No live LLM API key configured in .env (GEMINI_API_KEY or GROQ_API_KEY).",
+  "generated_at": "2026-12-12T12:38:08.732555+00:00",
+  "provider": "gemini",
+  "pricing_date": "2026-12-12",
+  "usd_to_inr": 92.5,
+  "baseline": null,
+  "optimized": null,
+  "token_reduction_pct": null,
+  "cost_reduction_pct": null,
+  "cache_experiment": null
+}
