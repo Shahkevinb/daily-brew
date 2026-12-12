@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kb-018",
+    "topic": "offers",
+    "text": "[Fictional assignment data] Active website offers vary by campaign and region. Use promotional code BREW15 for a flat 15% discount on eligible India cold brew packs during active offer dates, or check the top offer banner on the Daily Brew store page. Only one promo code applies per order.",
+    "keywords": ["offer", "offers", "discount", "coupon", "promo", "code", "brew15", "sale", "deal"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-019",
+    "topic": "payment-methods",
+    "text": "[Fictional assignment data] Daily Brew India accepts UPI, major credit/debit cards, net banking, and Cash on Delivery (COD up to ₹2,000). Daily Brew UAE accepts Visa, Mastercard, Apple Pay, and Cash on Delivery.",
+    "keywords": ["payment", "pay", "upi", "cod", "cash on delivery", "credit card", "debit card", "apple pay", "net banking"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-020",
+    "topic": "customer-support",
+    "text": "[Fictional assignment data] Daily Brew customer support is available Monday to Saturday, 9:00 AM to 7:00 PM IST (and 9:00 AM to 7:00 PM GST in Dubai) via support@dailybrew.example, WhatsApp, or email with your order ID and registered phone number.",
+    "keywords": ["support", "contact", "help", "email", "whatsapp", "hours", "timing", "human", "agent", "complaint", "talk to team"],
+    "country": "all",
+    "is_fictional": true
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "pricing_date": "2026-12-12",
+  "usd_to_inr": 92.5,
+  "sources": {
+    "gemini": "https://ai.google.dev/gemini-api/docs/pricing",
+    "groq": "https://groq.com/pricing",
+    "exchange_rate": "https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=INR"
+  },
+  "models": {
+    "gemini-2.5-flash": {
+      "provider": "gemini",
+      "tier": "large",
+      "input_per_1m_usd": 0.30,
+      "output_per_1m_usd": 2.50,
+      "notes": "Standard Gemini 2.5 Flash pricing (output includes thinking tokens if enabled)."
+    },
+    "gemini-2.5-flash-lite": {
+      "provider": "gemini",
+      "tier": "small",
+      "input_per_1m_usd": 0.10,
+      "output_per_1m_usd": 0.40,
+      "notes": "Low-cost Gemini 2.5 Flash-Lite model for simple queries."
+    },
+    "llama-3.3-70b-versatile": {
+      "provider": "groq",
+      "tier": "large",
+      "input_per_1m_usd": 0.59,
+      "output_per_1m_usd": 0.79,
+      "notes": "Groq pay-as-you-go rate for Llama 3.3 70B Versatile."
+    },
+    "llama-3.1-8b-instant": {
+      "provider": "groq",
+      "tier": "small",
+      "input_per_1m_usd": 0.05,
+      "output_per_1m_usd": 0.08,
+      "notes": "Groq pay-as-you-go rate for Llama 3.1 8B Instant."
+    }
+  }
+}

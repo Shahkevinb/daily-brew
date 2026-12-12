@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kb-009",
+    "topic": "product-ingredients",
+    "text": "[Fictional assignment data] Daily Brew Classic Cold Brew contains only filtered water and 100% single-origin Chikmagalur Arabica coffee with zero added sugar or preservatives. Hazelnut Cold Brew adds natural hazelnut flavouring (no dairy, vegan-friendly).",
+    "keywords": ["ingredients", "sugar", "preservatives", "vegan", "dairy", "milk", "arabica", "chikmagalur", "hazelnut", "allergen", "nut", "calories"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-010",
+    "topic": "product-varieties",
+    "text": "[Fictional assignment data] Daily Brew sells four core lines: Classic Cold Brew (200 ml x 6 pack), Hazelnut Cold Brew (200 ml x 6 pack), Roasted Arabica Coffee Beans (250 g, medium roast), and Freeze-Dried Instant Coffee (100 g jar).",
+    "keywords": ["varieties", "products", "flavors", "flavours", "sell", "catalog", "range", "cold brew", "hazelnut", "beans", "instant"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-011",
+    "topic": "product-pricing",
+    "text": "[Fictional assignment data] India prices: Classic Cold Brew (200 ml x 6) is ₹540 (MRP ₹600), Hazelnut Cold Brew (200 ml x 6) is ₹599 (MRP ₹660), Arabica Beans (250 g) is ₹399, and Instant Coffee (100 g) is ₹249. UAE prices (AED): Classic Cold Brew 6-pack AED 45 (MRP AED 52), Hazelnut Cold Brew 6-pack AED 49 (MRP AED 56).",
+    "keywords": ["price", "cost", "mrp", "how much", "rate", "kitne ka", "rupees", "inr", "aed", "dubai price", "uae price"],
+    "country": "all",
+    "is_fictional": true
+  }
+]

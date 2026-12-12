@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kb-001",
+    "topic": "storage",
+    "text": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening.",
+    "keywords": ["storage", "refrigerated", "fridge", "cold brew", "beans", "airtight", "open", "opened", "kitne din", "rakhe", "store"],
+    "country": "all",
+    "is_fictional": false
+  },
+  {
+    "id": "kb-012",
+    "topic": "coffee-storage",
+    "text": "[Fictional assignment data] Store unopened Daily Brew cold brew bottles chilled at 2–6°C before opening. Keep instant coffee jars tightly sealed in a cool, dry cabinet away from moisture and wet spoons to prevent clumping.",
+    "keywords": ["unopened", "instant coffee", "jar", "moisture", "cabinet", "clumping", "storage", "cool", "dry"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-013",
+    "topic": "shelf-life",
+    "text": "[Fictional assignment data] Unopened Daily Brew Classic and Hazelnut Cold Brew bottles have a chilled shelf life of 90 days from manufacture. Whole or ground coffee beans stay freshest for 6 months sealed, and instant coffee stays fresh for 12 months sealed.",
+    "keywords": ["shelf life", "expiry", "expire", "best before", "validity", "days", "months", "kitne din chalega", "fresh"],
+    "country": "all",
+    "is_fictional": true
+  }
+]
