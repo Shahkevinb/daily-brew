@@ -174,9 +174,9 @@ class AnswerCache:
             conn.commit()
             return cur.rowcount
 
-    def stats(self) -> dict[str, int]:
+    def stats(self, now_ts: float | None = None) -> dict[str, int]:
         """Return cache summary counts for analytics."""
-        now = time.time()
+        now = now_ts if now_ts is not None else time.time()
         with get_connection(self.db_path) as conn:
             row = conn.execute(
                 """
