@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Brew Buddy AI Assistant — Daily Brew{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="chat-shell">
+      <div class="chat-header p-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <img src="{{ url_for('static', filename='images/brew-buddy-avatar.svg') }}" alt="Brew Buddy" width="44" height="44" class="rounded-circle border border-light">
+          <div>
+            <h1 class="h5 mb-0 fw-bold">{{ ui_strings.get('chatbot_title', 'Brew Buddy AI') }}</h1>
+            <small style="color: #E8D8C4;">BM25 RAG • Smart Routing • Rule Skip • SQLite Cache</small>
+          </div>
+        </div>
+        <button id="clear-chat-btn" type="button" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-trash3 me-1"></i>{{ ui_strings.get('clear_label', 'Clear') }}
+        </button>
+      </div>
+
+      {% if not api_configured %}
+      <div class="alert alert-warning rounded-0 mb-0 small border-0 border-bottom">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+        <strong>API Key Not Configured:</strong> Copy <code>.env.example</code> to <code>.env</code> and add <code>GEMINI_API_KEY</code> or <code>GROQ_API_KEY</code> for live LLM replies. (Rule-based order-status questions still work locally.)
+      </div>
+      {% endif %}
+
+      <div id="chat-messages" class="chat-messages" data-welcome="{{ ui_strings.get('chatbot_welcome', 'Hi! I am Brew Buddy.') }}">
+        <div class="d-flex flex-column align-items-start mb-3">
+          <div class="chat-bubble chat-bubble-bot">
+            {{ ui_strings.get('chatbot_welcome', 'Hi! Ask Brew Buddy anything about Daily Brew.') }}
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="p-3 bg-white border-top" style="border-color: var(--beige) !important;">
+        <div class="row g-2 mb-2 align-items-center">
+          <div class="col-auto">
+            <label for="chat-country" class="visually-hidden">Country</label>
+            <select id="chat-country" class="form-select form-select-sm" aria-label="Select country">
+              <option value="india" {% if active_country == 'india' %}selected{% endif %}>India (₹)</option>
+              <option value="uae" {% if active_country == 'uae' %}selected{% endif %}>UAE / Dubai (AED)</option>
+            </select>
+          </div>
+          <div class="col-auto">
+            <label for="chat-lang" class="visually-hidden">Language</label>
+            <select id="chat-lang" class="form-select form-select-sm" aria-label="Select language">
+              <option value="en" {% if active_lang == 'en' %}selected{% endif %}>English</option>
+              <option value="hinglish" {% if active_lang == 'hinglish' %}selected{% endif %}>Hinglish</option>
+              <option value="ar" {% if active_lang == 'ar' %}selected{% endif %}>العربية (Arabic)</option>
+            </select>
+          </div>
+          <div class="col-auto ms-auto">
+            <div class="form-check form-switch mb-0 small">
+              <input class="form-check-input" type="checkbox" id="chat-use-cache" checked>
+              <label class="form-check-label text-muted" for="chat-use-cache">Use Cache</label>
+            </div>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="chat-input" class="visually-hidden">Ask Brew Buddy a question</label>
+          <input id="chat-input" type="text" class="form-control" maxlength="1000"
+                 placeholder="{{ ui_strings.get('chatbot_placeholder', 'Ask in English, Hinglish, or Arabic...') }}" required>
+          <button type="submit" class="btn btn-espresso px-4">
+            <i class="bi bi-send-fill me-1"></i>{{ ui_strings.get('send_label', 'Send') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="coffee-card p-4 mb-3">
+      <h2 class="h6 fw-bold mb-3" style="color: var(--espresso);"><i class="bi bi-lightning-charge me-1" style="color: var(--caramel);"></i>Suggested Questions</h2>
+      <div class="d-grid gap-2">
+        {% for sq in ui_strings.get('suggested_questions', []) %}
+        <button type="button" class="btn btn-sm btn-outline-coffee text-start suggested-q-btn" data-question="{{ sq }}">
+          {{ sq }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="coffee-card p-4">
+      <h2 class="h6 fw-bold mb-2" style="color: var(--espresso);"><i class="bi bi-shield-check me-1" style="color: var(--caramel);"></i>Safety & Grounding Rules</h2>
+      <ul class="small text-muted ps-3 mb-0">
+        <li class="mb-1">Answers strictly from Daily Brew's 20-entry Knowledge Base.</li>
+        <li class="mb-1">Pregnancy, heart, or medication queries always direct to a doctor.</li>
+        <li class="mb-1">Order tracking skips the LLM and hands off safely without exposing private records.</li>
+        <li>Medical & order-specific replies are never cached.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

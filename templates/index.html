@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Daily Brew — Ready-to-Drink Cold Brew & AI Support{% endblock %}
+
+{% block content %}
+<section class="p-4 p-md-5 mb-4 rounded-4 coffee-card" style="background: linear-gradient(135deg, #3E2723 0%, #6F4E37 100%); color: #FFF8F0;">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <span class="badge rounded-pill mb-3 px-3 py-2" style="background-color: var(--caramel); color: var(--espresso);">
+        {% if active_country == 'uae' %}{{ ui_strings.get('hero_badge', 'Dubai Expansion Demo (AED)') }}{% else %}100% Chikmagalur Arabica{% endif %}
+      </span>
+      <h1 class="display-5 fw-bold font-serif-brand mb-3">Smooth Cold Brew, Zero Bitterness.</h1>
+      <p class="lead mb-4" style="color: #E8D8C4;">{{ ui_strings.get('tagline', 'Small-batch cold brew delivered fresh.') }}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('product.product_detail', slug='classic-cold-brew', country=active_country, lang=active_lang) }}" class="btn btn-lg px-4" style="background-color: var(--caramel); color: var(--espresso); font-weight: 700;">
+          Shop Classic Cold Brew
+        </a>
+        <a href="{{ url_for('chatbot.chat_page', country=active_country, lang=active_lang) }}" class="btn btn-outline-light btn-lg px-4">
+          <i class="bi bi-chat-dots me-2"></i>Ask Brew Buddy
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center">
+      <img src="{{ url_for('static', filename='images/classic-cold-brew-main.svg') }}" alt="Daily Brew Classic Cold Brew 6-pack" class="img-fluid rounded-4 shadow-sm" style="max-height: 290px;">
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="h4 fw-bold mb-0 font-serif-brand" style="color: var(--espresso);">Our Cold Brew Range ({{ country_cfg.currency }})</h2>
+    <span class="text-muted small">{{ country_cfg.delivery_timeline }}</span>
+  </div>
+  <div class="row g-4">
+    {% for product in products %}
+    <div class="col-md-6">
+      <div class="coffee-card h-100 p-3 p-md-4 d-flex flex-column">
+        <div class="position-relative mb-3 text-center product-gallery-main p-2">
+          {% if product.discount_pct > 0 %}
+          <span class="badge badge-discount position-absolute top-0 end-0 m-3 fs-6">{{ product.discount_pct }}% OFF</span>
+          {% endif %}
+          <img src="{{ product.images[0].src }}" alt="{{ product.images[0].alt }}" class="img-fluid" style="max-height: 240px;">
+        </div>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+          <h3 class="h5 fw-bold mb-0" style="color: var(--espresso);">{{ product.display_name }}</h3>
+          <span class="badge badge-espresso">{{ product.display_size }}</span>
+        </div>
+        <p class="text-muted small mb-3">{{ product.display_subtitle }}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: var(--beige) !important;">
+          <div>
+            <span class="fs-4 fw-bold" style="color: var(--espresso);">{{ product.currency_symbol }}{{ product.price }}</span>
+            {% if product.mrp > product.price %}
+            <span class="text-muted text-decoration-line-through ms-2">{{ product.currency_symbol }}{{ product.mrp }}</span>
+            {% endif %}
+          </div>
+          <a href="{{ url_for('product.product_detail', slug=product.slug, country=active_country, lang=active_lang) }}" class="btn btn-espresso">
+            View Details <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row g-3">
+  <div class="col-md-4">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-2" style="color: var(--espresso);"><i class="bi bi-robot me-2" style="color: var(--caramel);"></i>Brew Buddy AI</h3>
+      <p class="small text-muted mb-3">BM25 RAG, smart model routing, order-status bypass, and SQLite answer caching.</p>
+      <a href="{{ url_for('chatbot.chat_page', country=active_country, lang=active_lang) }}" class="btn btn-sm btn-outline-coffee">Open Chatbot</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-2" style="color: var(--espresso);"><i class="bi bi-box-seam me-2" style="color: var(--caramel);"></i>Support & Order Tool</h3>
+      <p class="small text-muted mb-3">Search 1,000+ indexed SQLite orders, inspect 7-day delayed shipments, and edit suggested replies.</p>
+      <a href="{{ url_for('support.support_dashboard') }}" class="btn btn-sm btn-outline-coffee">Open Support Tool</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-2" style="color: var(--espresso);"><i class="bi bi-speedometer2 me-2" style="color: var(--caramel);"></i>AI Performance Metrics</h3>
+      <p class="small text-muted mb-3">Compare Baseline vs. Optimized token usage, INR cost per 1,000 queries, and latency.</p>
+      <a href="{{ url_for('analytics.analytics_dashboard') }}" class="btn btn-sm btn-outline-coffee">View Metrics</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

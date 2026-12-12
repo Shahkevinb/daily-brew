@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}AI Performance Evaluation Dashboard — Daily Brew{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold font-serif-brand mb-1" style="color: var(--espresso);">Brew Buddy AI Performance Dashboard</h1>
+    <p class="text-muted small mb-0">Reads actual measurements from <code>eval/benchmark_summary.json</code>, <code>results_baseline.json</code>, and <code>results_optimized.json</code>.</p>
+  </div>
+  <span class="badge {% if data.status == 'completed' %}text-bg-success{% else %}text-bg-warning text-dark{% endif %} px-3 py-2">
+    Status: {{ data.status|upper }}
+  </span>
+</div>
+
+{% if data.status != 'completed' %}
+<div class="coffee-card p-4 p-md-5 text-center mb-4">
+  <i class="bi bi-hourglass-split display-4 mb-3 d-block" style="color: var(--caramel);"></i>
+  <h2 class="h4 fw-bold mb-2" style="color: var(--espresso);">Evaluation Pending</h2>
+  <p class="text-muted mx-auto mb-3" style="max-width: 600px;">
+    {{ data.summary.reason or "Live LLM benchmarking has not been run yet. No fabricated numbers are displayed." }}
+  </p>
+  <div class="bg-light p-3 rounded-3 d-inline-block text-start small border">
+    <div><strong>To generate real measurements:</strong></div>
+    <div>1. Copy <code>.env.example</code> to <code>.env</code> and add <code>GEMINI_API_KEY</code> or <code>GROQ_API_KEY</code></div>
+    <div>2. Run <code>python eval/evaluate.py</code></div>
+    <div>3. Refresh this dashboard to inspect real token, cost, and latency charts.</div>
+  </div>
+</div>
+{% else %}
+{% set base = data.summary.baseline %}
+{% set opt = data.summary.optimized %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="kpi-card p-3">
+      <div class="small text-muted">Token Reduction</div>
+      <div class="h3 fw-bold mb-0 text-success">{{ data.summary.token_reduction_pct }}%</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card p-3">
+      <div class="small text-muted">Cost Reduction</div>
+      <div class="h3 fw-bold mb-0 text-success">{{ data.summary.cost_reduction_pct }}%</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card p-3">
+      <div class="small text-muted">API Calls Avoided (Cold)</div>
+      <div class="h3 fw-bold mb-0" style="color: var(--espresso);">{{ opt.api_calls_avoided }} / {{ opt.total_questions }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card p-3">
+      <div class="small text-muted">Live Cache Hits (SQLite)</div>
+      <div class="h3 fw-bold mb-0" style="color: var(--espresso);">{{ data.cache_stats.total_hits }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Comparison Table -->
+<div class="coffee-card p-4 mb-4">
+  <h2 class="h5 fw-bold font-serif-brand mb-3" style="color: var(--espresso);">Primary Cold-Cache Benchmark (15 Questions)</h2>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Version</th>
+          <th>Avg Input Tokens</th>
+          <th>Avg Output Tokens</th>
+          <th>Est. Cost / 1,000 Qs (₹)</th>
+          <th>Avg Latency (s)</th>
+          <th>Good Answers (out of 15)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-semibold">{{ base.version }}</td>
+          <td>{{ base.avg_input_tokens }}</td>
+          <td>{{ base.avg_output_tokens }}</td>
+          <td>₹{{ base.est_cost_per_1000_inr }}</td>
+          <td>{{ base.avg_latency_s }}s</td>
+          <td>{{ base.good_answers if base.good_answers is not none else 'Pending manual review' }}</td>
+        </tr>
+        <tr>
+          <td class="fw-semibold">{{ opt.version }}</td>
+          <td>{{ opt.avg_input_tokens }}</td>
+          <td>{{ opt.avg_output_tokens }}</td>
+          <td>₹{{ opt.est_cost_per_1000_inr }}</td>
+          <td>{{ opt.avg_latency_s }}s</td>
+          <td>{{ opt.good_answers if opt.good_answers is not none else 'Pending manual review' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Charts -->
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-3" style="color: var(--espresso);">Average Tokens per Question</h3>
+      <canvas id="tokensChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-3" style="color: var(--espresso);">Cost per 1,000 Queries (₹) & Latency (s)</h3>
+      <canvas id="costLatencyChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-3" style="color: var(--espresso);">Optimized Model Routing Breakdown</h3>
+      <canvas id="routingChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="coffee-card p-4 h-100">
+      <h3 class="h6 fw-bold mb-3" style="color: var(--espresso);">Repeated-Question Cache Experiment</h3>
+      {% if data.summary.cache_experiment %}
+      <ul class="list-unstyled small mb-0">
+        <li class="mb-2"><strong>Queries Run:</strong> {{ data.summary.cache_experiment.total_questions }} (5 cold + 5 repeated)</li>
+        <li class="mb-2"><strong>Cache Hits:</strong> {{ data.summary.cache_experiment.cache_hits }}</li>
+        <li class="mb-2"><strong>API Calls Avoided:</strong> {{ data.summary.cache_experiment.api_calls_avoided }}</li>
+        <li><strong>Avg Latency:</strong> {{ data.summary.cache_experiment.avg_latency_s }}s</li>
+      </ul>
+      {% else %}
+      <p class="small text-muted mb-0">No separate cache experiment recorded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if data.status == 'completed' %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const baseData = {{ data.summary.baseline | tojson }};
+  const optData = {{ data.summary.optimized | tojson }};
+
+  new Chart(document.getElementById("tokensChart"), {
+    type: "bar",
+    data: {
+      labels: ["Avg Input Tokens", "Avg Output Tokens"],
+      datasets: [
+        { label: "Baseline", data: [baseData.avg_input_tokens, baseData.avg_output_tokens], backgroundColor: "#6F4E37" },
+        { label: "Optimized", data: [optData.avg_input_tokens, optData.avg_output_tokens], backgroundColor: "#C68B59" }
+      ]
+    }
+  });
+
+  new Chart(document.getElementById("costLatencyChart"), {
+    type: "bar",
+    data: {
+      labels: ["Cost / 1,000 Qs (₹)", "Avg Latency (s)"],
+      datasets: [
+        { label: "Baseline", data: [baseData.est_cost_per_1000_inr, baseData.avg_latency_s], backgroundColor: "#3E2723" },
+        { label: "Optimized", data: [optData.est_cost_per_1000_inr, optData.avg_latency_s], backgroundColor: "#C68B59" }
+      ]
+    }
+  });
+
+  const modelLabels = Object.keys(optData.model_usage || {});
+  const modelCounts = Object.values(optData.model_usage || {});
+  new Chart(document.getElementById("routingChart"), {
+    type: "doughnut",
+    data: {
+      labels: modelLabels,
+      datasets: [{ data: modelCounts, backgroundColor: ["#3E2723", "#C68B59", "#6F4E37", "#E8D8C4"] }]
+    }
+  });
+</script>
+{% endif %}
+{% endblock %}
