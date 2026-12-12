@@ -37,17 +37,17 @@
         <div class="row g-2 mb-2 align-items-center">
           <div class="col-auto">
             <label for="chat-country" class="visually-hidden">Country</label>
-            <select id="chat-country" class="form-select form-select-sm" aria-label="Select country">
+            <select id="chat-country" class="form-select form-select-sm w-auto" style="min-width: 155px;" aria-label="Select country">
               <option value="india" {% if active_country == 'india' %}selected{% endif %}>India (₹)</option>
               <option value="uae" {% if active_country == 'uae' %}selected{% endif %}>UAE / Dubai (AED)</option>
             </select>
           </div>
           <div class="col-auto">
             <label for="chat-lang" class="visually-hidden">Language</label>
-            <select id="chat-lang" class="form-select form-select-sm" aria-label="Select language">
-              <option value="en" {% if active_lang == 'en' %}selected{% endif %}>English</option>
+            <select id="chat-lang" class="form-select form-select-sm w-auto" style="min-width: 145px;" aria-label="Select language">
+              <option value="en" {% if active_country == 'india' and active_lang == 'en' %}selected{% elif active_country == 'uae' and active_lang == 'en' %}selected{% endif %}>English</option>
               <option value="hinglish" {% if active_lang == 'hinglish' %}selected{% endif %}>Hinglish</option>
-              <option value="ar" {% if active_lang == 'ar' %}selected{% endif %}>العربية (Arabic)</option>
+              <option value="ar" {% if active_lang == 'ar' %}selected{% endif %}>Arabic (AR)</option>
             </select>
           </div>
           <div class="col-auto ms-auto">

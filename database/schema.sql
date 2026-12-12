@@ -48,6 +48,7 @@ CREATE INDEX IF NOT EXISTS idx_orders_status_shipped ON orders(status, shipped_a
 CREATE INDEX IF NOT EXISTS idx_tickets_customer_phone ON tickets(customer_phone);
 CREATE INDEX IF NOT EXISTS idx_tickets_status ON tickets(status);
 CREATE INDEX IF NOT EXISTS idx_tickets_phone_status ON tickets(customer_phone, status);
+CREATE INDEX IF NOT EXISTS idx_tickets_status_phone ON tickets(status, customer_phone);
 
 -- Index for Part B cache expiration cleanup
 CREATE INDEX IF NOT EXISTS idx_cache_expires_at ON answer_cache(expires_at);

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,15 +23,22 @@ def get_db_path(db_path: Path | str | None = None) -> Path:
     return BASE_DIR / "database" / "daily_brew.db"
 
 
-def get_connection(db_path: Path | str | None = None) -> sqlite3.Connection:
-    """Open a configured SQLite connection with Row factory."""
+@contextmanager
+def get_connection(db_path: Path | str | None = None) -> Iterator[sqlite3.Connection]:
+    """Yield a configured SQLite connection and always close it on context exit."""
     resolved = get_db_path(db_path)
     resolved.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(resolved), timeout=15.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     conn.execute("PRAGMA journal_mode = WAL;")
-    return conn
+    try:
+        yield conn
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_db(db_path: Path | str | None = None) -> Path:

@@ -147,7 +147,7 @@
 <section class="coffee-card p-4 mb-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h2 class="h4 fw-bold font-serif-brand mb-0" style="color: var(--espresso);">{{ ui_strings.get('reviews_title', 'Customer Reviews') }}</h2>
-    <span class="badge text-bg-light border text-muted">{{ product.reviews_disclaimer }}</span>
+    <span class="badge text-bg-light border text-muted text-wrap text-start">{{ product.reviews_disclaimer }}</span>
   </div>
   <div class="row g-3">
     {% for review in product.reviews %}

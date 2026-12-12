@@ -82,18 +82,18 @@ def search_customer_orders(
             customer_phone = row["customer_phone"]
             matched_by = "phone"
         else:
-            # 2. Try Order ID match
+            # 2. Try Order ID match (normalized uppercase so primary key B-tree index is used)
             row = conn.execute(
-                "SELECT customer_phone FROM orders WHERE UPPER(order_id) = ? LIMIT 1",
+                "SELECT customer_phone FROM orders WHERE order_id = ? LIMIT 1",
                 (upper_norm,),
             ).fetchone()
             if row:
                 customer_phone = row["customer_phone"]
                 matched_by = "order_id"
             else:
-                # 3. Try AWB tracking number match
+                # 3. Try AWB tracking number match (normalized uppercase so idx_orders_awb is used)
                 row = conn.execute(
-                    "SELECT customer_phone FROM orders WHERE UPPER(awb) = ? LIMIT 1",
+                    "SELECT customer_phone FROM orders WHERE awb = ? LIMIT 1",
                     (upper_norm,),
                 ).fetchone()
                 if row:

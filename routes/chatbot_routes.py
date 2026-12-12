@@ -2,12 +2,34 @@
 
 from __future__ import annotations
 
+import os
+import time
+from collections import defaultdict, deque
+
 from flask import Blueprint, current_app, g, jsonify, render_template, request
 
 from services.chatbot_service import BrewBuddyOptimized
 from services.llm_service import is_api_configured
 
 chatbot_bp = Blueprint("chatbot", __name__)
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _is_rate_limited(client_ip: str) -> bool:
+    """Sliding-window 60-second rate limiter preventing unrestricted LLM API spend."""
+    if current_app.config.get("TESTING") and not current_app.config.get("ENFORCE_RATE_LIMIT_IN_TESTS"):
+        return False
+    limit = int(os.getenv("CHAT_RATE_LIMIT_PER_MIN", "30"))
+    if limit <= 0:
+        return False
+    now = time.monotonic()
+    bucket = _RATE_BUCKETS[client_ip or "unknown"]
+    while bucket and (now - bucket[0]) > 60.0:
+        bucket.popleft()
+    if len(bucket) >= limit:
+        return True
+    bucket.append(now)
+    return False
 
 
 def _get_bot() -> BrewBuddyOptimized:
@@ -25,6 +47,9 @@ def chat_page():
 
 @chatbot_bp.route("/api/chat", methods=["POST"])
 def api_chat():
+    if _is_rate_limited(request.remote_addr or "local"):
+        return jsonify({"ok": False, "error": "Too many requests. Please wait a minute and try again."}), 429
+
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return jsonify({"ok": False, "error": "Invalid JSON request body."}), 400
