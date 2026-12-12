@@ -3,7 +3,7 @@
     "id": "kb-004",
     "topic": "orders",
     "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team.",
-    "keywords": ["order", "orders", "ship", "delivery", "pin code", "pincode", "status", "track", "where is my order", "kab aayega"],
+    "keywords": ["order", "orders", "ship", "delivery", "pin code", "pincode", "status", "track", "where is my order", "kab aayega", "arrived", "delayed"],
     "country": "all",
     "is_fictional": false
   },

@@ -19,7 +19,7 @@
     "id": "kb-020",
     "topic": "customer-support",
     "text": "[Fictional assignment data] Daily Brew customer support is available Monday to Saturday, 9:00 AM to 7:00 PM IST (and 9:00 AM to 7:00 PM GST in Dubai) via support@dailybrew.example, WhatsApp, or email with your order ID and registered phone number.",
-    "keywords": ["support", "contact", "help", "email", "whatsapp", "hours", "timing", "human", "agent", "complaint", "talk to team"],
+    "keywords": ["support", "contact", "help", "email", "whatsapp", "hours", "timing", "human", "agent", "complaint", "talk to team", "replying", "reply"],
     "country": "all",
     "is_fictional": true
   }
