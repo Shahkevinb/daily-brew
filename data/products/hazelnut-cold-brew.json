@@ -2,8 +2,8 @@
   "slug": "hazelnut-cold-brew",
   "name": "Daily Brew Hazelnut Cold Brew",
   "name_ar": "ديلي برو كولد برو بالبندق",
-  "subtitle": "[Fictional Assignment Data] Velvety Chikmagalur Arabica infused with roasted hazelnut aroma",
-  "subtitle_ar": "قهوة أرابيكا مخمرة على البارد بنكهة البندق المحمص الطبيعية (بيانات تجريبية)",
+  "subtitle": "Velvety Chikmagalur Arabica infused with roasted hazelnut aroma",
+  "subtitle_ar": "قهوة أرابيكا مخمرة على البارد بنكهة البندق المحمص الطبيعية",
   "size": "200 ml × 6 pack",
   "size_ar": "200 مل × 6 عبوات",
   "badge": "Customer Favourite",
@@ -23,7 +23,7 @@
       "alt": "Daily Brew Hazelnut Cold Brew served chilled over ice"
     }
   ],
-  "description": "[Fictional Assignment Data] Crafted for coffee lovers who enjoy a nutty cafe finish without syrup overload. Our 16-hour Chikmagalur Arabica cold brew is delicately infused with natural roasted hazelnut essence—zero added sugar and completely dairy-free.",
+  "description": "Crafted for coffee lovers who enjoy a nutty cafe finish without syrup overload. Our 16-hour Chikmagalur Arabica cold brew is delicately infused with natural roasted hazelnut essence—zero added sugar and completely dairy-free. (Fictional assignment demonstration product.)",
   "benefits": [
     {
       "title": "Natural Roasted Hazelnut Aroma",

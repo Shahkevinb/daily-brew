@@ -44,6 +44,8 @@ def test_support_routes_and_search_api(client):
     assert page.status_code == 200
     assert b"Asha R" in page.data
     assert b"DB10231" in page.data
+    assert b"Cold Brew 6-pack" in page.data
+    assert b"built-in method items" not in page.data
 
     api_ok = client.get("/api/support/search?q=DB10231")
     assert api_ok.status_code == 200
