@@ -110,7 +110,7 @@ def _call_gemini(
     try:
         resp = requests.post(
             url,
-            params={"key": api_key},
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
             json=payload,
             timeout=timeout_s,
         )
