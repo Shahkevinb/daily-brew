@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -153,9 +154,13 @@ def compute_comparison(
         else None
     )
 
+    all_failed = base_summary["successful_responses"] == 0 or (
+        opt_summary["api_calls_made"] == 0 and opt_summary["failed_calls"] > 0
+    )
     pricing = load_pricing_config()
     return {
-        "status": "completed",
+        "status": "failed" if all_failed else "completed",
+        "reason": "All API calls failed; inspect failures[] in baseline/optimized." if all_failed else None,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "provider": get_provider_name(),
         "pricing_date": pricing.get("pricing_date"),
@@ -189,12 +194,30 @@ def write_pending_summary() -> dict[str, Any]:
     return pending
 
 
-def run_cache_experiment(questions: list[str]) -> dict[str, Any]:
+def _run_with_429_retry(fn, *args, max_retries: int = 2, backoff_s: float = 20.0, **kwargs) -> dict[str, Any]:
+    """Retry batch benchmark calls cleanly on transient RPM 429 limits without polluting latency_s."""
+    result = fn(*args, **kwargs)
+    attempt = 0
+    while result.get("error") and "rate limit" in result["error"].lower() and attempt < max_retries:
+        attempt += 1
+        wait_s = backoff_s * attempt
+        print(f"  Rate limit (429) on '{str(args[0])[:40]}...' — waiting {wait_s:.0f}s (retry {attempt}/{max_retries})", flush=True)
+        time.sleep(wait_s)
+        result = fn(*args, **kwargs)
+    return result
+
+
+def run_cache_experiment(questions: list[str], delay_s: float = 4.5) -> dict[str, Any]:
     """Run a separate 2-pass repeated-question experiment (5 cacheable questions x 2 passes = 10 calls)."""
     cache = AnswerCache()
     cache.invalidate()
     sample_qs = questions[7:12]  # 5 standard product/brewing/storage/caffeine questions
-    pass_1 = [optimized.answer(q, use_cache=True) for q in sample_qs]
+    pass_1 = []
+    for q in sample_qs:
+        res = _run_with_429_retry(optimized.answer, q, use_cache=True)
+        pass_1.append(res)
+        if delay_s > 0 and not res.get("skipped_llm"):
+            time.sleep(delay_s)
     pass_2 = [optimized.answer(q, use_cache=True) for q in sample_qs]
     combined = pass_1 + pass_2
     summary = summarize_results(combined, "Repeated-Question Cache Experiment (10 queries: 5 cold + 5 warm)")
@@ -205,7 +228,22 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run Daily Brew baseline vs. optimized benchmark.")
     parser.add_argument("--dry-run", action="store_true", help="Write pending benchmark status without API calls.")
     parser.add_argument("--skip-cache-experiment", action="store_true", help="Skip the separate repeated-question cache test.")
+    parser.add_argument("--delay", type=float, default=13.0, help="Seconds between large-tier API calls to respect free-tier 5 RPM.")
+    parser.add_argument("--recompute-summary", action="store_true", help="Recompute benchmark_summary.json from existing result JSONs and manual_scores.csv.")
     args = parser.parse_args()
+
+    if args.recompute_summary:
+        base_results = json.loads((BASE_DIR / "results_baseline.json").read_text(encoding="utf-8"))
+        opt_results = json.loads((BASE_DIR / "results_optimized.json").read_text(encoding="utf-8"))
+        existing = json.loads((BASE_DIR / "eval" / "benchmark_summary.json").read_text(encoding="utf-8")) if (BASE_DIR / "eval" / "benchmark_summary.json").exists() else {}
+        comparison = compute_comparison(
+            summarize_results(base_results, "Baseline"),
+            summarize_results(opt_results, "Optimized (Cold Cache)"),
+            existing.get("cache_experiment"),
+        )
+        (BASE_DIR / "eval" / "benchmark_summary.json").write_text(json.dumps(comparison, indent=2, ensure_ascii=False), encoding="utf-8")
+        print("Recomputed benchmark_summary.json with manual scores:", comparison["baseline"]["good_answers"], "vs", comparison["optimized"]["good_answers"])
+        return
 
     if args.dry_run or not is_api_configured():
         summary = write_pending_summary()
@@ -214,21 +252,34 @@ def main() -> None:
         return
 
     questions = load_questions()
-    print(f"Running Baseline on {len(questions)} questions using provider={get_provider_name()}...")
-    base_results = [baseline.answer(q) for q in questions]
+    print(f"Running Baseline on {len(questions)} questions using provider={get_provider_name()}...", flush=True)
+    base_results = []
+    for idx, q in enumerate(questions, 1):
+        print(f"  [Baseline {idx}/{len(questions)}] {q[:55]}", flush=True)
+        res = _run_with_429_retry(baseline.answer, q)
+        base_results.append(res)
+        if args.delay > 0 and idx < len(questions):
+            time.sleep(args.delay)
     (BASE_DIR / "results_baseline.json").write_text(
         json.dumps(base_results, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
-    print(f"Running Optimized (cold cache) on {len(questions)} questions...")
-    opt_results = [optimized.answer(q, use_cache=False) for q in questions]
+    print(f"Running Optimized (cold cache) on {len(questions)} questions...", flush=True)
+    opt_results = []
+    for idx, q in enumerate(questions, 1):
+        print(f"  [Optimized {idx}/{len(questions)}] {q[:55]}", flush=True)
+        res = _run_with_429_retry(optimized.answer, q, use_cache=False)
+        opt_results.append(res)
+        if idx < len(questions) and not res.get("skipped_llm"):
+            pause = args.delay if res.get("model_tier") == "large" else min(args.delay, 4.5)
+            time.sleep(pause)
     (BASE_DIR / "results_optimized.json").write_text(
         json.dumps(opt_results, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
-    cache_exp = None if args.skip_cache_experiment else run_cache_experiment(questions)
+    cache_exp = None if args.skip_cache_experiment else run_cache_experiment(questions, delay_s=4.5)
     base_summary = summarize_results(base_results, "Baseline")
     opt_summary = summarize_results(opt_results, "Optimized (Cold Cache)")
     comparison = compute_comparison(base_summary, opt_summary, cache_exp)

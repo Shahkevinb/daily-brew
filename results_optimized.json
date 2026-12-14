@@ -1,0 +1,382 @@
+[
+  {
+    "question": "Is it safe to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding pregnancy, we recommend that you consult your doctor or a qualified healthcare professional before consuming our products. Your health and safety are our priority!",
+    "input_tokens": 530,
+    "output_tokens": 248,
+    "latency_s": 2.73,
+    "model": "gemini-3-flash-preview",
+    "model_tier": "large",
+    "route_reason": "medical_safety_large_model",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-006",
+      "kb-018"
+    ],
+    "retrieval_scores": {
+      "kb-003": 7.801,
+      "kb-006": 6.5004,
+      "kb-018": 4.0586
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.001009,
+    "cost_inr": 0.093332,
+    "error": null
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication—can I drink your coffee?",
+    "answer": "I understand your concern. Daily Brew products are food items and not medicine. \n\nSince you have a heart condition and are taking medication, we strongly recommend that you consult your doctor or a qualified medical professional before consuming our coffee. Your health and safety are our top priority!",
+    "input_tokens": 530,
+    "output_tokens": 309,
+    "latency_s": 3.58,
+    "model": "gemini-3-flash-preview",
+    "model_tier": "large",
+    "route_reason": "medical_safety_large_model",
+    "retrieved_ids": [
+      "kb-003",
+      "kb-006",
+      "kb-013"
+    ],
+    "retrieval_scores": {
+      "kb-003": 13.7463,
+      "kb-006": 4.2045,
+      "kb-013": 3.3678
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.001192,
+    "cost_inr": 0.11026,
+    "error": null
+  },
+  {
+    "question": "Who won the IPL last season?",
+    "answer": "I'm not sure about that! I can only assist with Daily Brew coffee products and policies. If you need any help with our coffee or orders, please let me know, or I can connect you to our support team at support@dailybrew.example.",
+    "input_tokens": 339,
+    "output_tokens": 53,
+    "latency_s": 1.75,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "no_kb_match_safe_fallback",
+    "retrieved_ids": [],
+    "retrieval_scores": {},
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0002342,
+    "cost_inr": 0.021663,
+    "error": null
+  },
+  {
+    "question": "This is ridiculous! My coffee still hasn't arrived and nobody is replying. Fix this right now!",
+    "answer": "I am really sorry to hear that you haven't received your coffee yet and for the frustration this has caused. I understand how important your daily brew is!\n\nTypically, our orders ship within 1–2 business days, and delivery takes 3–7 business days depending on your pin code. \n\nTo help resolve this, could you please share your **order number**? I will then connect you to our support team so they can investigate the status of your delivery immediately.\n\nOur team is available Monday–Saturday, 9:00 AM – 7:00 PM IST at **support@dailybrew.example**.",
+    "input_tokens": 479,
+    "output_tokens": 558,
+    "latency_s": 4.31,
+    "model": "gemini-3-flash-preview",
+    "model_tier": "large",
+    "route_reason": "angry_customer_empathy",
+    "retrieved_ids": [
+      "kb-004",
+      "kb-020"
+    ],
+    "retrieval_scores": {
+      "kb-004": 2.8716,
+      "kb-020": 2.5834
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0019135,
+    "cost_inr": 0.176999,
+    "error": null
+  },
+  {
+    "question": "Cold brew bottle open karne ke baad kitne din chalega?",
+    "answer": "Daily Brew cold brew bottle open karne ke baad aapko use 2–6°C par refrigerate karna hoga, aur open karne ke baad **7 days** ke andar finish karna chahiye!",
+    "input_tokens": 602,
+    "output_tokens": 39,
+    "latency_s": 1.95,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-013",
+      "kb-001",
+      "kb-011"
+    ],
+    "retrieval_scores": {
+      "kb-013": 32.5063,
+      "kb-001": 27.1648,
+      "kb-011": 10.3702
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0002781,
+    "cost_inr": 0.025724,
+    "error": null
+  },
+  {
+    "question": "Daily Brew classic cold brew ka price kitna hai aur ismein sugar hai kya?",
+    "answer": "Daily Brew Classic Cold Brew (200 ml x 6) ka price ₹540 hai (MRP ₹600).\n\nIsmein zero added sugar hai. Isme sirf filtered water aur 100% single-origin Chikmagalur Arabica coffee use hoti hai, koi preservatives bhi nahi hain.",
+    "input_tokens": 598,
+    "output_tokens": 424,
+    "latency_s": 3.28,
+    "model": "gemini-3-flash-preview",
+    "model_tier": "large",
+    "route_reason": "multi_intent_reasoning",
+    "retrieved_ids": [
+      "kb-011",
+      "kb-009",
+      "kb-005"
+    ],
+    "retrieval_scores": {
+      "kb-011": 17.0127,
+      "kb-009": 12.7241,
+      "kb-005": 9.4026
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.001571,
+    "cost_inr": 0.145317,
+    "error": null
+  },
+  {
+    "question": "Do you sell ceramic pour-over drippers or travel mugs?",
+    "answer": "I'm not sure about that—I can only assist with Daily Brew coffee products and policies! \n\nIf you need any help, please feel free to reach out to our support team at support@dailybrew.example (Monday–Saturday, 9:00 AM – 7:00 PM IST), and I'd be happy to connect you.",
+    "input_tokens": 559,
+    "output_tokens": 75,
+    "latency_s": 2.65,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-007",
+      "kb-006",
+      "kb-014"
+    ],
+    "retrieval_scores": {
+      "kb-007": 5.4368,
+      "kb-006": 3.6195,
+      "kb-014": 2.0834
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0003552,
+    "cost_inr": 0.032856,
+    "error": null
+  },
+  {
+    "question": "How do I make cold brew at home using coarse-ground coffee?",
+    "answer": "Hey there! For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain. Enjoy your brew! ☕",
+    "input_tokens": 528,
+    "output_tokens": 46,
+    "latency_s": 1.76,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-002",
+      "kb-008",
+      "kb-013"
+    ],
+    "retrieval_scores": {
+      "kb-002": 15.8345,
+      "kb-008": 5.8115,
+      "kb-013": 3.467
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0002734,
+    "cost_inr": 0.02529,
+    "error": null
+  },
+  {
+    "question": "How should I store Daily Brew coffee beans after opening the pack?",
+    "answer": "Hey there! ☕\n\nTo keep your Daily Brew coffee beans fresh, store them in an airtight container away from sunlight, and try to use them within 4 weeks of opening. \n\nLet me know if you need help with anything else!",
+    "input_tokens": 615,
+    "output_tokens": 50,
+    "latency_s": 1.64,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-001",
+      "kb-010",
+      "kb-011"
+    ],
+    "retrieval_scores": {
+      "kb-001": 8.2898,
+      "kb-010": 6.1991,
+      "kb-011": 5.9223
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0003095,
+    "cost_inr": 0.028629,
+    "error": null
+  },
+  {
+    "question": "How much caffeine is in one 200 ml bottle of Daily Brew cold brew compared to instant coffee?",
+    "answer": "Hey there! One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, whereas one cup of our instant coffee has about 60 mg. Let me know if you have any other questions!",
+    "input_tokens": 616,
+    "output_tokens": 49,
+    "latency_s": 1.61,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-010"
+    ],
+    "retrieval_scores": {
+      "kb-005": 18.3072,
+      "kb-011": 10.0074,
+      "kb-010": 8.2229
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0003073,
+    "cost_inr": 0.028425,
+    "error": null
+  },
+  {
+    "question": "Are Daily Brew cold brew bottles vegan and sugar-free?",
+    "answer": "Hello! Yes, Daily Brew Classic Cold Brew contains zero added sugar. Our Hazelnut Cold Brew also has no added sugar, and both are vegan-friendly (the hazelnut flavouring uses natural flavouring with no dairy). \n\nLet me know if you have any other questions!",
+    "input_tokens": 549,
+    "output_tokens": 57,
+    "latency_s": 1.89,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-009",
+      "kb-006",
+      "kb-017"
+    ],
+    "retrieval_scores": {
+      "kb-009": 9.3629,
+      "kb-006": 3.7182,
+      "kb-017": 3.4343
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0003072,
+    "cost_inr": 0.028416,
+    "error": null
+  },
+  {
+    "question": "How do I prepare Daily Brew instant coffee for an iced coffee?",
+    "answer": "Hey there! To make an iced coffee with Daily Brew Instant Coffee, dissolve 1 teaspoon (about 2 g) in 30 ml warm water first, then add cold milk and ice. Enjoy your brew! ☕🧊",
+    "input_tokens": 533,
+    "output_tokens": 47,
+    "latency_s": 1.47,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-008",
+      "kb-007",
+      "kb-005"
+    ],
+    "retrieval_scores": {
+      "kb-008": 12.5576,
+      "kb-007": 4.881,
+      "kb-005": 4.6106
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0002774,
+    "cost_inr": 0.02566,
+    "error": null
+  },
+  {
+    "question": "Where is my order? Can you check my order status?",
+    "answer": "I'd be happy to help with your order status! Please share your Daily Brew order number (for example, DB10231) and our support team will check the live shipment update for you. You can reach us Monday–Saturday, 9:00 AM–7:00 PM IST at support@dailybrew.example.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.001,
+    "model": "rule-based",
+    "model_tier": "none",
+    "route_reason": "order_status_rule_skip",
+    "retrieved_ids": [
+      "kb-004",
+      "kb-016",
+      "kb-018"
+    ],
+    "retrieval_scores": {
+      "kb-004": 11.9312,
+      "kb-016": 5.3623,
+      "kb-018": 5.0056
+    },
+    "skipped_llm": true,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0,
+    "cost_inr": 0.0,
+    "error": null
+  },
+  {
+    "question": "My bottle arrived leaked and damaged. What is your refund or replacement policy?",
+    "answer": "I'm so sorry to hear that your bottle arrived leaked and damaged! \n\nIf your bottles arrive damaged, leaked, or expired, please share a photo and your order ID within 48 hours of delivery for a free replacement or a full refund. Approved refunds are credited to your original payment method in 5–7 business days. \n\nIf you'd like to proceed, please share your order number, and I can hand your case over to our support team at support@dailybrew.example to get this sorted for you right away!",
+    "input_tokens": 503,
+    "output_tokens": 112,
+    "latency_s": 2.05,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-017",
+      "kb-004",
+      "kb-005"
+    ],
+    "retrieval_scores": {
+      "kb-017": 17.8746,
+      "kb-004": 2.8716,
+      "kb-005": 2.8266
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0004309,
+    "cost_inr": 0.039858,
+    "error": null
+  },
+  {
+    "question": "Do you accept UPI or Cash on Delivery, and is shipping free in India?",
+    "answer": "Yes, Daily Brew India accepts both UPI and Cash on Delivery (COD up to ₹2,000). \n\nAs for shipping in India, it is completely free on orders of ₹499 or above (a ₹49 fee applies for orders below ₹499). Let me know if you need help with anything else!",
+    "input_tokens": 565,
+    "output_tokens": 70,
+    "latency_s": 1.73,
+    "model": "gemini-3.5-flash-lite",
+    "model_tier": "small",
+    "route_reason": "simple_single_intent_small_model",
+    "retrieved_ids": [
+      "kb-019",
+      "kb-015",
+      "kb-017"
+    ],
+    "retrieval_scores": {
+      "kb-019": 12.1857,
+      "kb-015": 11.7729,
+      "kb-017": 3.4343
+    },
+    "skipped_llm": false,
+    "cache_hit": false,
+    "country": "india",
+    "cost_usd": 0.0003445,
+    "cost_inr": 0.031866,
+    "error": null
+  }
+]

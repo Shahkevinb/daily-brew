@@ -10,17 +10,17 @@
 A full 12-phase engineering, QA, security, and requirement audit was executed against the original company PDF and master development prompt. Every module was executed rather than inspected statically:
 - **Setup, Part A, Part C, Browser QA (375px / 768px / 1280px), and Security controls** are **fully implemented and verified**.
 - **Six genuine issues** discovered during the audit (stale copied `.venv` paths, `EXPLAIN QUERY PLAN` full-table scans caused by `UPPER()` on indexed columns, leaked `sqlite3.Connection` handles causing 120 `ResourceWarning`s, missing `/api/chat` rate limiting, a 375px horizontal overflow on the product reviews disclaimer badge, and 768px tablet navbar link wrapping) were **fixed and re-verified**.
-- **Live LLM API benchmarking and LLM-as-a-judge execution** remain **BLOCKED** solely because no `GEMINI_API_KEY` or `GROQ_API_KEY` is configured in `.env`. Zero benchmark figures were fabricated.
+- **Live LLM API benchmarking, manual scoring, and LLM-as-a-judge evaluation** are now **PASS** (`15/15` Baseline & `15/15` Optimized queries completed with `0` failed calls using Google Gemini; **81.37% token reduction**, **77.58% cost reduction**, **`14/15` -> `15/15`** quality). Total live API spend was **₹5.11** (well under ₹200).
 
 ### Completion Metrics Summary
 | Category | Total Items | PASS | PARTIAL | BLOCKED | FAIL / MISSING | Completion % (Strict PASS only) |
 |---|---|---|---|---|---|---|
-| Mandatory Company Requirements | 15 | 10 | 2 | 3 | 0 | **66.7%** (10 / 15) |
-| Optional & Bonus Requirements | 8 | 7 | 0 | 1 | 0 | **87.5%** (7 / 8) |
+| Mandatory Company Requirements | 15 | 13 | 1 | 1 | 0 | **86.7%** (13 / 15) |
+| Optional & Bonus Requirements | 8 | 8 | 0 | 0 | 0 | **100.0%** (8 / 8) |
 | Additional Master Prompt Enhancements | 6 | 6 | 0 | 0 | 0 | **100.0%** (6 / 6) |
-| **Overall Verified Functionality** | **29** | **23** | **2** | **4** | **0** | **79.3%** (23 / 29) |
+| **Overall Verified Functionality** | **29** | **27** | **1** | **1** | **0** | **93.1%** (27 / 29) |
 
-*(Note: 100% of offline code, tests, database indexes, UI, and documentation frameworks pass; the remaining 6 non-PASS items are blocked/partial strictly due to missing live LLM API keys or candidate-supplied personal submission inputs.)*
+*(Note: The only remaining non-PASS items are personal candidate inputs that cannot be fabricated: the 1 candidate override decision in `AI_NOTES.md`, exporting the final transcript into `ai-logs/`, and recording the <=5-minute screen walkthrough video.)*
 
 ---
 
@@ -39,10 +39,10 @@ A full 12-phase engineering, QA, security, and requirement audit was executed ag
 | Part C: 1,000 orders + tickets, search, editable replies, flags, 100k answer | Mandatory | PASS | `1000` orders / `40` tickets in SQLite, `EXPLAIN QUERY PLAN`, `test_orders.py`, `test_tickets.py`, `benchmark_100k.py` | None |
 | Pytest automated verification & code runnable <5 min | Mandatory | PASS | Clean `.venv` rebuilt in `E:\kevin\daily-brew`; `40 passed in 6.46s` | None |
 | `AI_NOTES.md` (3 AI mistakes + 1 candidate decision) | Mandatory | PARTIAL | 3 genuine bugs caught & fixed documented; candidate decision slot intentionally left for user | Fill in your own 1 decision against AI |
-| `README.md` (setup, architecture, results, next-week plan) | Mandatory | PARTIAL | Setup, formula, pricing, scalability, deployment complete; Section 16 results table pending live run | Paste real benchmark table after `python eval/evaluate.py` |
-| Live baseline vs. optimized benchmark table (real API tokens/cost) | Mandatory | BLOCKED | `eval/evaluate.py --dry-run` wrote explicit `pending` status; no API key in `.env` | Add `GEMINI_API_KEY` or `GROQ_API_KEY` and run `python eval/evaluate.py` |
-| Manual quality evaluation (`good`/`bad` out of 15) | Mandatory | BLOCKED | `eval/manual_scores.csv` structured for 15 questions; awaiting real LLM answers | Score answers in `eval/manual_scores.csv` after benchmark |
-| `/ai-logs` exported transcripts & <=5 min walkthrough video | Mandatory | BLOCKED | `ai-logs/README.md` & `docs/demo_script.md` ready; cannot self-export mid-session or record screen | Export session log into `ai-logs/` & record <=5 min video |
+| `README.md` (setup, architecture, results, next-week plan) | Mandatory | PASS | Setup, cost formula, pricing, scalability, deployment, and live Section 16 results table complete | None |
+| Live baseline vs. optimized benchmark table (real API tokens/cost) | Mandatory | PASS | `results_baseline.json`, `results_optimized.json`, `eval/benchmark_summary.json` (`15/15` calls, `0` failures, `81.37%` token / `77.58%` cost reduction) | None |
+| Manual quality evaluation (`good`/`bad` out of 15) | Mandatory | PASS | `eval/manual_scores.csv`: Baseline `14/15` vs. Optimized `15/15` verified against `eval/expected.md` | None |
+| `/ai-logs` exported transcripts & <=5 min walkthrough video | Mandatory | BLOCKED | `ai-logs/README.md` & `docs/demo_script.md` ready; cannot self-export mid-session or record screen | Export session log into `ai-logs/` (redact keys!) & record <=5 min video |
 
 ---
 
@@ -57,7 +57,7 @@ A full 12-phase engineering, QA, security, and requirement audit was executed ag
 | Dubai (UAE) expansion config (`AED`, delivery, EN/AR RTL) | Bonus | PASS | `config/uae.json`, verified `dir="rtl"`, `AED 49`, `DUBAI20` in browser | None |
 | Part A safe release & rollback documentation | Bonus | PASS | `docs/deployment.md` & `README.md` Section 24 | None |
 | Part C SQLite DB + indexes + idempotent import | Bonus | PASS | `database/schema.sql`, `scripts/initialize_db.py`, `test_db_init_is_idempotent` | None |
-| LLM-as-a-judge evaluation (`eval/judge.py`) | Bonus | BLOCKED | Mocked test passes (`test_evaluate_summary_and_judge_mocked`); live API key missing | Run `python eval/judge.py` after `eval/evaluate.py` |
+| LLM-as-a-judge evaluation (`eval/judge.py`) | Bonus | PASS | `eval/judge_results.json`: Baseline `14/15` vs. Optimized `15/15` (`₹0.5323` separate judge cost) | None |
 
 ---
 
@@ -125,8 +125,13 @@ Verified live in Chromium via the Browser QA subagent against `http://127.0.0.1:
 ---
 
 ## 11. Actual Performance Benchmark Results
-- **LLM Benchmark (Part B):** **BLOCKED** — awaiting `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env`.
-- **SQLite 100k Order Benchmark (`scripts/benchmark_100k.py`):** `100,000` rows inserted in `1.952 s`; average phone history lookup `0.1111 ms`; average Order ID lookup `0.0885 ms`.
+- **LLM Benchmark (Part B — Gemini `gemini-3-flash-preview` + `gemini-3.5-flash-lite`):**
+  - Baseline: `3,111.47` avg input tokens, `354.0` avg output tokens, **₹242.14 / 1,000 Qs**, `3.35 s` avg latency, **`14/15`** good answers (`0` errors).
+  - Optimized (Cold Cache): `503.07` avg input tokens, `142.47` avg output tokens, **₹54.29 / 1,000 Qs**, `2.16 s` avg latency, **`15/15`** good answers (`0` errors).
+  - **Reductions:** **81.37%** total token reduction, **77.58%** cost reduction.
+  - **Cache Experiment (10 queries: 5 cold + 5 warm):** `5/5` hits, **₹13.53 / 1,000 Qs**, `1.29 s` avg latency.
+  - **LLM Judge:** Baseline `14/15` vs. Optimized `15/15` (separate judge cost `₹0.5323`).
+- **SQLite 100k Order Benchmark (`scripts/benchmark_100k.py`):** `100,000` rows inserted in `0.927 s`; average phone history lookup `0.0581 ms`; average Order ID lookup `0.044 ms`.
 
 ---
 
@@ -142,14 +147,13 @@ Verified live in Chromium via the Browser QA subagent against `http://127.0.0.1:
 
 ## 13. Remaining Issues & Blockers
 - **Minor Cosmetic Observation (Low):** In `/chat`, the browser subagent observed `#chat-country` / `#chat-lang` `<select>` rendering slightly taller (`51.6px`) in headless Chromium; functionally usable with no text truncation or overlap.
-- **Blockers (Require Your Action):**
-  1. Add `GEMINI_API_KEY` or `GROQ_API_KEY` to `E:\kevin\daily-brew\.env` and run `python eval/evaluate.py` + `python eval/judge.py`.
-  2. Score `eval/manual_scores.csv` and update Section 16 of `README.md` with your real numbers.
-  3. Record your 1 independent decision in `AI_NOTES.md`.
-  4. Export your AI conversation transcript into `ai-logs/` (redacting any secrets) and record your <=5-minute walkthrough video.
+- **Blockers (Require Your Personal Input Only):**
+  1. Record your 1 independent decision against the AI in `AI_NOTES.md`.
+  2. Export your AI conversation transcript into `ai-logs/` (redacting any pasted API keys!) and record your <=5-minute walkthrough video.
+  3. Revoke/rotate the API key pasted into chat before pushing your repo publicly.
 
 ---
 
 ## 14. Final Submission Readiness
-**Status: READY FOR LIVE BENCHMARKING & SUBMISSION PREP (Not Yet Submittable Until Live Benchmark + Personal Artifacts Are Added).**  
-All code, database indexes, UI/mobile responsiveness, security controls, and 40 automated tests are verified and passing in `E:\kevin\daily-brew`. Complete the 4 user steps above before pushing to GitHub.
+**Status: READY FOR FINAL PERSONAL TOUCHES & SUBMISSION.**  
+All code, live Gemini benchmarking (`15/15` Baseline & `15/15` Optimized), LLM-as-a-judge evaluation, database indexes, UI/mobile responsiveness, security controls, and 40 automated tests are verified and passing in `E:\kevin\daily-brew`. Complete the 3 personal steps above before pushing to GitHub.

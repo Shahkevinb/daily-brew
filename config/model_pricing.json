@@ -7,19 +7,40 @@
     "exchange_rate": "https://www.xe.com/currencyconverter/convert/?Amount=1&From=USD&To=INR"
   },
   "models": {
+    "gemini-3-flash-preview": {
+      "provider": "gemini",
+      "tier": "large",
+      "input_per_1m_usd": 0.50,
+      "output_per_1m_usd": 3.00,
+      "notes": "Gemini 3 Flash Preview standard paid-tier pricing (output includes thinking tokens)."
+    },
+    "gemini-3.5-flash": {
+      "provider": "gemini",
+      "tier": "large",
+      "input_per_1m_usd": 1.50,
+      "output_per_1m_usd": 9.00,
+      "notes": "Gemini 3.5 Flash standard paid-tier pricing (output includes thinking tokens)."
+    },
+    "gemini-3.5-flash-lite": {
+      "provider": "gemini",
+      "tier": "small",
+      "input_per_1m_usd": 0.30,
+      "output_per_1m_usd": 2.50,
+      "notes": "Gemini 3.5 Flash-Lite low-cost model for simple queries."
+    },
     "gemini-2.5-flash": {
       "provider": "gemini",
       "tier": "large",
       "input_per_1m_usd": 0.30,
       "output_per_1m_usd": 2.50,
-      "notes": "Standard Gemini 2.5 Flash pricing (output includes thinking tokens if enabled)."
+      "notes": "Legacy Gemini 2.5 Flash pricing (output includes thinking tokens if enabled)."
     },
     "gemini-2.5-flash-lite": {
       "provider": "gemini",
       "tier": "small",
       "input_per_1m_usd": 0.10,
       "output_per_1m_usd": 0.40,
-      "notes": "Low-cost Gemini 2.5 Flash-Lite model for simple queries."
+      "notes": "Legacy Gemini 2.5 Flash-Lite pricing."
     },
     "llama-3.3-70b-versatile": {
       "provider": "groq",

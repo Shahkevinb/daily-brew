@@ -27,15 +27,19 @@ from services.retrieval_service import BM25Retriever
 
 def test_cost_calculation_formula_and_model_resolution(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    assert get_model_for_tier("small") == "gemini-2.5-flash-lite"
-    assert get_model_for_tier("large") == "gemini-2.5-flash"
+    monkeypatch.delenv("GEMINI_SMALL_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_LARGE_MODEL", raising=False)
+    assert get_model_for_tier("small") == "gemini-3.5-flash-lite"
+    assert get_model_for_tier("large") == "gemini-3.5-flash"
 
-    usd = calculate_cost_usd("gemini-2.5-flash", 1_000_000, 1_000_000)
-    assert round(usd, 4) == 2.80
-    inr = calculate_cost_inr("gemini-2.5-flash", 1_000_000, 1_000_000)
-    assert round(inr, 2) == round(2.80 * 92.5, 2)
+    usd = calculate_cost_usd("gemini-3.5-flash", 1_000_000, 1_000_000)
+    assert round(usd, 4) == 10.50
+    inr = calculate_cost_inr("gemini-3.5-flash", 1_000_000, 1_000_000)
+    assert round(inr, 2) == round(10.50 * 92.5, 2)
 
     monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.delenv("GROQ_SMALL_MODEL", raising=False)
+    monkeypatch.delenv("GROQ_LARGE_MODEL", raising=False)
     assert get_model_for_tier("small") == "llama-3.1-8b-instant"
     assert get_model_for_tier("large") == "llama-3.3-70b-versatile"
 
@@ -61,7 +65,7 @@ def test_llm_provider_http_success_and_error_handling(monkeypatch):
     text, tin, tout, model = call_llm_with_provider("sys", "user", model_tier="small")
     assert text == "Store at 2-6C."
     assert (tin, tout) == (120, 10)
-    assert model == "gemini-2.5-flash-lite"
+    assert model == "gemini-3.5-flash-lite"
 
     rate_resp = Mock(status_code=429)
     monkeypatch.setattr(requests, "post", lambda *a, **kw: rate_resp)

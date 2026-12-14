@@ -7,7 +7,7 @@ Audited in `E:\kevin\daily-brew` on 2026-12-12.
 - [x] `.env.example` and `.gitignore` protecting secrets (`PASS`)
 - [ ] `/ai-logs` genuine session transcript (`BLOCKED` — folder & export guide ready; export transcript at session end)
 - [ ] `AI_NOTES.md` (`PARTIAL` — 3 genuine AI bugs documented; 1 candidate decision pending your input)
-- [ ] `README.md` (`PARTIAL` — setup, cost formula, scalability, deployment ready; Section 16 table pending live benchmark)
+- [x] `README.md` (`PASS` — setup, cost formula, scalability, deployment, and live Section 16 benchmark table complete)
 - [x] Git milestone commit history (`PASS`)
 - [x] 5-minute walkthrough script `docs/demo_script.md` (`PASS`; video recording pending candidate capture)
 
@@ -21,9 +21,9 @@ Audited in `E:\kevin\daily-brew` on 2026-12-12.
   - [x] SQLite answer cache with TTL, versioning, and medical/personal exclusions
 - [x] Brew Buddy web UI (`templates/chatbot.html`) with bubbles, history, spinner, suggested questions, clear button, EN/Hinglish/AR (`PASS`)
 - [x] `eval/questions.txt` (15 questions) & `eval/expected.md` (`PASS`)
-- [ ] Live benchmark `python eval/evaluate.py` (`BLOCKED` — awaiting `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env`)
-- [ ] Manual scoring `eval/manual_scores.csv` (`BLOCKED` — awaiting live benchmark answers)
-- [ ] LLM-as-a-judge bonus `eval/judge.py` (`BLOCKED` — mocked unit test passes; live run awaiting API key)
+- [x] Live benchmark `python eval/evaluate.py` (`PASS` — `81.37%` token reduction, `77.58%` cost reduction, `0` errors)
+- [x] Manual scoring `eval/manual_scores.csv` (`PASS` — Baseline `14/15` vs. Optimized `15/15`)
+- [x] LLM-as-a-judge bonus `eval/judge.py` (`PASS` — Baseline `14/15` vs. Optimized `15/15`, separate cost `₹0.5323`)
 - [x] Dubai expansion bonus (`config/india.json`, `config/uae.json`, AED, delivery SLAs, Arabic RTL) (`PASS`)
 
 ## 3. Part A — Product Website & Dynamic Offer Banner

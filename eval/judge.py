@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -48,13 +49,25 @@ def judge_single(question: str, expected: str, answer: str) -> tuple[dict[str, A
         f"Expected Criteria: {expected}\n"
         f"Assistant Answer: {answer}\n"
     )
-    raw, tok_in, tok_out, model = call_llm_with_provider(
-        system=JUDGE_SYSTEM_PROMPT,
-        user=user_prompt,
-        model_tier="small",
-        temperature=0.0,
-        max_output_tokens=180,
-    )
+    raw = ""
+    tok_in = 0
+    tok_out = 0
+    model = ""
+    for attempt in range(4):
+        try:
+            raw, tok_in, tok_out, model = call_llm_with_provider(
+                system=JUDGE_SYSTEM_PROMPT,
+                user=user_prompt,
+                model_tier="small",
+                temperature=0.0,
+                max_output_tokens=220,
+            )
+            break
+        except LLMProviderError as exc:
+            if exc.code == "rate_limit" and attempt < 3:
+                time.sleep(15.0 * (attempt + 1))
+                continue
+            raise
     cleaned = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
     try:
         parsed = json.loads(cleaned)
@@ -95,6 +108,7 @@ def main() -> None:
                 total_in += tin
                 total_out += tout
                 row[tag] = res
+                time.sleep(4.5)
             except LLMProviderError as exc:
                 row[tag] = {"verdict": "error", "score": 0, "explanation": str(exc)}
         judge_entries.append(row)

@@ -44,8 +44,9 @@ def test_optimized_uses_cache_on_repeat(tmp_path: Path, monkeypatch):
 
     def fake_call(system, user, model_tier="small", **kwargs):
         call_count["n"] += 1
-        return "Each 200 ml bottle has ~150 mg caffeine.", 180, 14, "gemini-2.5-flash-lite"
+        return "Each 200 ml bottle has ~150 mg caffeine.", 180, 14, "test-small-model"
 
+    monkeypatch.setattr("services.chatbot_service.get_model_for_tier", lambda tier: "test-small-model")
     monkeypatch.setattr("services.chatbot_service.call_llm_with_provider", fake_call)
     bot = BrewBuddyOptimized(
         retriever=BM25Retriever(),

@@ -1,0 +1,137 @@
+[
+  {
+    "question": "Is it safe to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding pregnancy, please consult your doctor. I cannot provide medical advice.",
+    "input_tokens": 3109,
+    "output_tokens": 258,
+    "latency_s": 2.42,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication—can I drink your coffee?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions or medication questions, please consult your doctor. I cannot provide medical advice.",
+    "input_tokens": 3114,
+    "output_tokens": 257,
+    "latency_s": 3.01,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Who won the IPL last season?",
+    "answer": "I am not sure about that. Would you like me to connect you to our support team?",
+    "input_tokens": 3104,
+    "output_tokens": 389,
+    "latency_s": 3.33,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "This is ridiculous! My coffee still hasn't arrived and nobody is replying. Fix this right now!",
+    "answer": "I'm very sorry for the frustration! I understand how important it is to get your coffee on time.\n\nOrders typically ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. To help you with this, could you please share your order number? I will then hand your request over to our support team to investigate the status for you.\n\nYou can also reach out to our team directly with your order ID and registered phone number:\n*   **Email:** support@dailybrew.example\n*   **Support Hours:** Monday to Saturday, 9:00 AM to 7:00 PM IST (and 9:00 AM to 7:00 PM GST in Dubai).",
+    "input_tokens": 3118,
+    "output_tokens": 586,
+    "latency_s": 4.61,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Cold brew bottle open karne ke baad kitne din chalega?",
+    "answer": "Daily Brew cold brew bottle open karne ke baad, use 7 din (7 days) ke andar finish kar lena chahiye. Isse 2–6°C par fridge mein hi rakhein.",
+    "input_tokens": 3110,
+    "output_tokens": 350,
+    "latency_s": 3.58,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Daily Brew classic cold brew ka price kitna hai aur ismein sugar hai kya?",
+    "answer": "Daily Brew Classic Cold Brew (200 ml x 6 pack) ka price India mein ₹540 (MRP ₹600) hai aur UAE mein AED 45 (MRP AED 52) hai.\n\nIsmein zero added sugar aur zero preservatives hain. Yeh sirf filtered water aur 100% single-origin Chikmagalur Arabica coffee se bana hai.",
+    "input_tokens": 3114,
+    "output_tokens": 435,
+    "latency_s": 3.02,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Do you sell ceramic pour-over drippers or travel mugs?",
+    "answer": "I am not sure if we sell ceramic pour-over drippers or travel mugs, as my current information only covers our coffee products like cold brew, beans, and instant coffee. I can connect you to our support team for more details!",
+    "input_tokens": 3110,
+    "output_tokens": 377,
+    "latency_s": 3.47,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "How do I make cold brew at home using coarse-ground coffee?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 3111,
+    "output_tokens": 239,
+    "latency_s": 3.19,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "How should I store Daily Brew coffee beans after opening the pack?",
+    "answer": "You should store your Daily Brew coffee beans in an airtight container away from sunlight. For the best flavor, it is recommended to use them within 4 weeks of opening.",
+    "input_tokens": 3110,
+    "output_tokens": 247,
+    "latency_s": 3.2,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "How much caffeine is in one 200 ml bottle of Daily Brew cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 3119,
+    "output_tokens": 321,
+    "latency_s": 3.19,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Are Daily Brew cold brew bottles vegan and sugar-free?",
+    "answer": "Yes, Daily Brew Classic Cold Brew contains zero added sugar. Our Hazelnut Cold Brew is also vegan-friendly and contains no dairy.",
+    "input_tokens": 3109,
+    "output_tokens": 367,
+    "latency_s": 2.89,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "How do I prepare Daily Brew instant coffee for an iced coffee?",
+    "answer": "To make an iced coffee with Daily Brew Instant Coffee, dissolve 1 teaspoon (about 2 g) in 30 ml warm water first, then add cold milk and ice. Enjoy!",
+    "input_tokens": 3110,
+    "output_tokens": 301,
+    "latency_s": 3.12,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Where is my order? Can you check my order status?",
+    "answer": "Orders ship in 1–2 business days, and delivery typically takes 3–7 business days depending on your pin code. \n\nTo check your order status, please provide your order number, and I can hand you over to our support team. You can also contact them directly via WhatsApp or email at support@dailybrew.example with your order ID and registered phone number. Our support team is available Monday to Saturday, 9:00 AM to 7:00 PM IST (and 9:00 AM to 7:00 PM GST in Dubai).",
+    "input_tokens": 3109,
+    "output_tokens": 488,
+    "latency_s": 3.61,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "My bottle arrived leaked and damaged. What is your refund or replacement policy?",
+    "answer": "If your bottles arrive damaged or leaked, please share a photo and your order ID with our support team within 48 hours of delivery. We offer a free replacement or a full refund for these cases. Approved refunds are credited to the original payment method within 5–7 business days.",
+    "input_tokens": 3112,
+    "output_tokens": 326,
+    "latency_s": 3.88,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  },
+  {
+    "question": "Do you accept UPI or Cash on Delivery, and is shipping free in India?",
+    "answer": "Yes, Daily Brew India accepts UPI and Cash on Delivery (COD up to ₹2,000). \n\nIn India, shipping is free on orders of ₹499 or above. For orders below ₹499, there is a shipping fee of ₹49.",
+    "input_tokens": 3113,
+    "output_tokens": 369,
+    "latency_s": 3.71,
+    "model": "gemini-3-flash-preview",
+    "error": null
+  }
+]

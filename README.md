@@ -158,13 +158,18 @@ Runs `baseline.py` and cold-cache `optimized.py` on the exact same 15 questions,
 ---
 
 ## 16. Actual Performance Comparison Table
-> **Current Status: PENDING LIVE API CREDENTIALS**  
-> No `GEMINI_API_KEY` or `GROQ_API_KEY` was available in this environment, so **no benchmark numbers have been fabricated**. Once you add your API key to `.env` and run `python eval/evaluate.py`, replace the `Pending` cells below with the printed table (or inspect `/analytics`).
+Measured on **2026-12-12** across all 15 questions in `eval/questions.txt` using **Google Gemini** (`gemini-3-flash-preview` for Baseline & Optimized large tier; `gemini-3.5-flash-lite` for Optimized small tier; `1 USD = ₹92.50`; `0` failed API calls):
 
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers out of 15 |
 |---|---|---|---|---|---|
-| Baseline | Pending live run | Pending live run | Pending live run | Pending live run | Pending live run |
-| Optimized | Pending live run | Pending live run | Pending live run | Pending live run | Pending live run |
+| Baseline | 3111.47 | 354.0 | ₹242.14 | 3.35 | 14 |
+| Optimized | 503.07 | 142.47 | ₹54.29 | 2.16 | 15 |
+
+- **Total Token Reduction (Cold Cache):** **81.37%** (`51,982` baseline total tokens vs. `9,683` optimized total tokens)
+- **Total Cost Reduction (Cold Cache):** **77.58%** (`₹242.14` vs. `₹54.29` per 1,000 questions)
+- **Model Usage (Optimized Cold Run):** `gemini-3.5-flash-lite` (`10`), `gemini-3-flash-preview` (`4`), `rule-based` (`1` skipped LLM call with `0` tokens)
+- **Separate Repeated-Question Cache Experiment (10 queries: 5 cold + 5 warm):** `5/5` repeat cache hits, `284.1` avg input tokens, `24.4` avg output tokens, **₹13.53** per 1,000 queries, `1.29 s` avg latency.
+- **Total Live Spend:** `₹3.63` (Baseline) + `₹0.81` (Optimized) + `₹0.14` (Cache Experiment) + `₹0.53` (Judge) = **₹5.11** (well under the ₹200 budget).
 
 ---
 
@@ -179,16 +184,17 @@ $$\text{Cost Reduction (\%)} = \frac{\text{Baseline Cost} - \text{Optimized Cost
 
 ## 18. Model Pricing Sources (Verified 2026-12-12)
 Stored in `config/model_pricing.json` using exchange rate **1 USD = ₹92.50** (2026-12-12):
-- **Gemini 2.5 Flash (Large):** \$0.30 / 1M input tokens, \$2.50 / 1M output tokens ([ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing))
-- **Gemini 2.5 Flash-Lite (Small):** \$0.10 / 1M input tokens, \$0.40 / 1M output tokens ([ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing))
+- **Gemini 3 Flash Preview (Large):** \$0.50 / 1M input tokens, \$3.00 / 1M output tokens ([ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing))
+- **Gemini 3.5 Flash-Lite (Small):** \$0.30 / 1M input tokens, \$2.50 / 1M output tokens ([ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing))
+- **Gemini 3.5 Flash / 2.5 Flash (Alternate Configs):** Documented in `config/model_pricing.json`
 - **Groq Llama 3.3 70B Versatile (Large):** \$0.59 / 1M input tokens, \$0.79 / 1M output tokens ([groq.com/pricing](https://groq.com/pricing))
 - **Groq Llama 3.1 8B Instant (Small):** \$0.05 / 1M input tokens, \$0.08 / 1M output tokens ([groq.com/pricing](https://groq.com/pricing))
 
 ---
 
 ## 19. Answer-Quality Evaluation
-- **Manual Evaluation (Primary):** Score each baseline & optimized response against `eval/expected.md` inside `eval/manual_scores.csv` (`good` / `bad` + explanation checking factual accuracy, KB grounding, medical safety, and support handover).
-- **LLM-as-a-Judge (Bonus):** Run `python eval/judge.py` after `eval/evaluate.py` to generate `eval/judge_results.json` with structured `{verdict, score, explanation}` JSON and **separately tracked** judge API costs.
+- **Manual Evaluation (Primary — [`eval/manual_scores.csv`](eval/manual_scores.csv)):** **Baseline `14/15` (`93.3%`) vs. Optimized `15/15` (`100.0%`)**. Baseline missed Q3 (*"Who won the IPL last season?"*) by offering coffee support handover for an unrelated sports query, whereas Optimized politely declined and stated its Daily Brew scope.
+- **LLM-as-a-Judge (Bonus — `python eval/judge.py` -> [`eval/judge_results.json`](eval/judge_results.json)):** **Baseline `14/15` vs. Optimized `15/15`**, confirming exact agreement with manual scoring. **Separate Judge Cost:** `8,164` input + `1,322` output tokens on `gemini-3.5-flash-lite` = **₹0.5323**.
 
 ---
 
@@ -245,9 +251,10 @@ Detailed in [`docs/deployment.md`](docs/deployment.md): feature-branch Git workf
 ```powershell
 pytest -v
 ```
-**Actual Observed Result (after final template fix):**
-- **`33 passed in 2.49s`** across 8 test modules (`tests/test_retrieval.py`, `test_routing.py`, `test_cache.py`, `test_chatbot.py`, `test_offers.py`, `test_orders.py`, `test_tickets.py`, `test_routes.py`), using mocked LLM responses for unit tests.
-- **Browser QA (Desktop 1280×800 & Mobile 375×812):** Verified `/`, `/products/classic-cold-brew`, `/products/hazelnut-cold-brew?country=uae&lang=ar` (RTL + AED + `DUBAI20`), `/chat` (rule-based order skip), `/support?q=DB10231` (newest-first history, delayed & multi-ticket badges, editable replies), and `/analytics` (`Evaluation Pending`), with `0` horizontal overflow at 375px.
+**Actual Observed Result:**
+- **`40 passed in 1.32s`** (`0` failed, `0` skipped, `0` `ResourceWarning`s, **`82%`** total coverage across 8 test modules using mocked LLM responses for unit tests).
+- **Live Gemini API Verification:** `15/15` Baseline + `15/15` Optimized + `10/10` Cache Experiment + `30/30` LLM Judge calls completed with `0` errors.
+- **Browser QA (Desktop 1280×800, Tablet 768×1024 & Mobile 375×812):** Verified `/`, `/products/classic-cold-brew`, `/products/hazelnut-cold-brew?country=uae&lang=ar` (RTL + AED + `DUBAI20`), `/chat`, `/support?q=DB10231`, and `/analytics`, with `0` horizontal overflow at `375px` and `768px`.
 
 ---
 
@@ -259,7 +266,7 @@ pytest -v
 
 ## 27. Known Limitations
 - **Support Dashboard Authentication:** `/support` is intentionally unprotected for local demonstration and explicitly displays a warning banner; production deployment requires SSO/auth middleware.
-- **Live LLM Benchmark Status:** Requires a user-supplied `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env` to populate real API token/latency measurements.
+- **Free-Tier Gemini RPM / RPD Quotas:** Google AI Studio free-tier flash models enforce per-minute (~5 RPM) and per-day (20 RPD on some models) limits; `eval/evaluate.py` includes `--delay 13` pacing and 429 retry logic.
 - **Arabic Localization Scope:** UI chrome, product title/subtitle, offer banner, and chatbot prompts translate to Arabic RTL; deep product paragraphs/FAQs currently fall back to English until translated fields are added to `data/products/*.json`.
 
 ---

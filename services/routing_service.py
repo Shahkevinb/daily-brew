@@ -175,7 +175,7 @@ def decide_route(
     if not retrieved:
         return RouteDecision(
             skip_llm=False,
-            model_tier="large",
+            model_tier="small",
             reason="no_kb_match_safe_fallback",
             is_medical=False,
             is_angry=False,
