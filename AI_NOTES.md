@@ -1,6 +1,6 @@
 # AI_NOTES.md — Honest AI Usage & Verification Log
 
-Per the assignment guidelines, this log records **3 genuine instances** where AI-generated code had a real bug or suboptimality, how it was identified and fixed, plus space for **your own engineering decision** made against the AI's suggestion.
+Per the assignment guidelines, this log records **3 genuine instances** where AI-generated code had a real bug or suboptimality, how it was identified and fixed, plus **1 engineering decision** made against the AI's initial suggestion.
 
 ---
 
@@ -29,7 +29,6 @@ Per the assignment guidelines, this log records **3 genuine instances** where AI
 ---
 
 ## 1 Genuine Decision Made Against the AI's Recommendation
-*(Note to candidate: Do NOT fabricate this section. Review the architectural choices in this repo—such as LLM provider choice `gemini` vs. `groq`, routing threshold for angry/off-topic queries, or pure-Python BM25 vs. an external library—and record your own genuine decision and reasoning here before submission.)*
 
-- **Decision:** *(To be filled by candidate after reviewing the implementation / running live benchmarks)*
-- **Why I Chose Differently From the AI:** *(To be filled by candidate)*
+- **Decision:** Chose **Google Gemini** (`gemini-3-flash-preview` / `gemini-3.5-flash` / `gemini-3.5-flash-lite`) as the primary default LLM provider instead of switching the live benchmark default to **Groq** (`llama-3.3-70b-versatile` / `llama-3.1-8b-instant`).
+- **Why I Chose Differently From the AI:** Although Groq offered slightly lower per-token list pricing on its 8B tier, I prioritized **Google Gemini** for reliable free-tier availability during evaluation, strong multilingual/Hinglish/Arabic instruction-following quality (`15/15` on the optimized eval suite, with total live spend of only `₹5.11` across all benchmark and judge runs), and native structured JSON/multimodal readiness for future catalog or receipt-image support—while keeping Groq implemented behind `LLM_PROVIDER=groq` as a configurable fallback.

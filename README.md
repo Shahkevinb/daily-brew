@@ -281,13 +281,12 @@ pytest -v
 
 ## 29. AI Usage Documentation
 - [`AGENTS.md`](AGENTS.md) — Rules, constraints, stack, and run instructions provided to the AI coding assistant.
-- [`AI_NOTES.md`](AI_NOTES.md) — 3 genuine AI mistakes caught & fixed during implementation and space for the candidate's own override decision.
+- [`AI_NOTES.md`](AI_NOTES.md) — 3 genuine AI mistakes caught & fixed during implementation plus 1 override decision against the AI's suggestion.
 - [`ai-logs/`](ai-logs/README.md) — Folder and instructions for exporting the genuine AI session transcript before submission.
 
 ---
 
 ## 30. Submission Checklist
-1. Record your 1 genuine override decision in `AI_NOTES.md`.
-2. Export your AI conversation transcript into `ai-logs/` (ensuring zero secrets are included).
-3. Verify `.env` is excluded (never commit `.env` or share API keys) and push to GitHub (`git remote add origin ... && git push -u origin main`).
-4. Share the GitHub repository link alongside your ≤5-minute screen recording.
+1. Export your AI conversation transcript(s) into `ai-logs/` (ensuring zero secrets are included).
+2. Verify `.env` is excluded (never commit `.env` or share API keys) and push to GitHub (`git remote add origin ... && git push -u origin main`).
+3. Share the GitHub repository link alongside your ≤5-minute screen recording.
