@@ -48,8 +48,8 @@ def get_model_for_tier(tier: str = "large", provider: str | None = None) -> str:
             return os.getenv("GROQ_SMALL_MODEL", "llama-3.1-8b-instant").strip()
         return os.getenv("GROQ_LARGE_MODEL", "llama-3.3-70b-versatile").strip()
     if tier_norm == "small":
-        return os.getenv("GEMINI_SMALL_MODEL", "gemini-2.5-flash-lite").strip()
-    return os.getenv("GEMINI_LARGE_MODEL", "gemini-2.5-flash").strip()
+        return os.getenv("GEMINI_SMALL_MODEL", "gemini-3.5-flash-lite").strip()
+    return os.getenv("GEMINI_LARGE_MODEL", "gemini-3.5-flash").strip()
 
 
 def is_api_configured(provider: str | None = None) -> bool:
@@ -209,7 +209,7 @@ def call_llm_with_provider(
     model_tier: str = "large",
     model_override: str | None = None,
     temperature: float = 0.2,
-    max_output_tokens: int = 450,
+    max_output_tokens: int = 1024,
 ) -> tuple[str, int, int, str]:
     """Call the configured LLM provider and return (answer_text, input_tokens, output_tokens, model_used)."""
     provider = get_provider_name()
