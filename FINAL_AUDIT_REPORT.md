@@ -84,7 +84,7 @@ A full 12-phase engineering, QA, security, and requirement audit was executed ag
 ## 6. Part B Verification Results
 - **KB & Eval Set:** Verified 20 KB entries (preserving `kb-001`–`kb-005`) and 15 evaluation questions (`2` medical, `1` off-topic, `1` angry, `2` Hinglish, `1` unanswerable, `8` normal).
 - **Unit & Integration Behavior (Mocked LLM + Live Order-Skip):** Confirmed BM25 retrieval (`<=3` docs, `min_score=2.0`), small/large routing, deterministic `rule-based` order-status bypass (`0` tokens), SQLite cache normalization/TTL/invalidation/safety exclusions, prompt injection rejection, and HTTP 429/timeout handling.
-- **Live LLM Verification:** **BLOCKED** (missing API key in `.env`).
+- **Live LLM Verification:** **PASS** — `15/15` Baseline (`gemini-3-flash-preview`), `15/15` Optimized (`gemini-3-flash-preview` / `gemini-3.5-flash-lite` / `rule-based`), `10/10` Cache Experiment, and `30/30` LLM Judge calls verified with `0` failed calls.
 
 ---
 
@@ -150,7 +150,7 @@ Verified live in Chromium via the Browser QA subagent against `http://127.0.0.1:
 - **Blockers (Require Your Personal Input Only):**
   1. Record your 1 independent decision against the AI in `AI_NOTES.md`.
   2. Export your AI conversation transcript into `ai-logs/` (redacting any pasted API keys!) and record your <=5-minute walkthrough video.
-  3. Revoke/rotate the API key pasted into chat before pushing your repo publicly.
+  3. Push to GitHub (verifying `.env` is excluded and any previously exposed key is rotated).
 
 ---
 

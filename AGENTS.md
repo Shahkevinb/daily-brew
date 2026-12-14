@@ -21,7 +21,7 @@ This project implements **all three parts** of the take-home assignment plus **e
 
 - **Backend:** Python 3.11+ (tested on Python 3.13), Flask, REST APIs, `sqlite3`, `pandas`, `requests`, `python-dotenv`
 - **Frontend:** HTML5, CSS3, ES6+ JavaScript, Bootstrap 5, Jinja2, Chart.js, Bootstrap Icons
-- **AI / Retrieval:** Gemini API (`gemini-2.5-flash`, `gemini-2.5-flash-lite`) and Groq API (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`), pure-Python BM25 retrieval with Hinglish synonym normalization, deterministic routing, rule-based order-status bypass, SQLite answer cache
+- **AI / Retrieval:** Gemini API (`gemini-3.5-flash`, `gemini-3.5-flash-lite`) and Groq API (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`), pure-Python BM25 retrieval with Hinglish synonym normalization, deterministic routing, rule-based order-status bypass, SQLite answer cache
 - **Testing:** `pytest` with Flask test client and mocked LLM calls (live API calls reserved strictly for real benchmark runs)
 
 ---

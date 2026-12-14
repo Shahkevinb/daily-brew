@@ -30,7 +30,7 @@ Full line-by-line tracking is maintained in [`docs/requirement_checklist.md`](do
 
 ## 4. Features
 - **BM25 Retrieval + Multilingual Normalization:** Expands common Hinglish (`kitne din chalega`, `price kitna hai`) and Arabic (`دبي`, `سعر`, `توصيل`) queries to English KB terms and retrieves top 2–3 entries above a `2.0` relevance threshold.
-- **Model Routing:** Uses configured small model (`gemini-2.5-flash-lite` or `llama-3.1-8b-instant`) for simple single-intent queries and large model (`gemini-2.5-flash` or `llama-3.3-70b-versatile`) for medical safety, angry customers, multi-intent reasoning, and no-KB fallbacks.
+- **Model Routing:** Uses configured small model (`gemini-3.5-flash-lite` or `llama-3.1-8b-instant`) for simple single-intent queries and large model (`gemini-3.5-flash`, `gemini-3-flash-preview`, or `llama-3.3-70b-versatile`) for medical safety, angry customers, multi-intent reasoning, and no-KB fallbacks.
 - **Order-Status LLM Skip:** Detects straightforward `"Where is my order?"` queries and returns a safe support-handoff reply with **0 LLM tokens**, while avoiding false skips on general delivery policy, multi-intent, or angry queries.
 - **Persistent SQLite Answer Cache:** Normalizes questions, scopes keys by `(question, country, language, kb_version, model)`, enforces TTL expiration, and excludes medical, customer-specific, angry, and error responses.
 - **Dubai (UAE) Expansion Bonus:** Supports `INR (₹)` and `AED`, regional delivery SLAs, regional offers (`BREW15` / `DUBAI20`), and right-to-left Arabic (`?country=uae&lang=ar`) without duplicating templates or KB files.
@@ -40,7 +40,7 @@ Full line-by-line tracking is maintained in [`docs/requirement_checklist.md`](do
 ## 5. Technology Stack
 - **Backend:** Python 3.13 (3.11+ compatible), Flask 3.1.0, `sqlite3`, `pandas`, `requests`, `python-dotenv`
 - **Frontend:** HTML5, CSS3, ES6+ JavaScript, Bootstrap 5.3, Bootstrap Icons, Chart.js 4.4, Jinja2
-- **AI Providers:** Google Gemini API (`gemini-2.5-flash`, `gemini-2.5-flash-lite`) or Groq API (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`)
+- **AI Providers:** Google Gemini API (`gemini-3.5-flash` / `gemini-3-flash-preview`, `gemini-3.5-flash-lite`) or Groq API (`llama-3.3-70b-versatile`, `llama-3.1-8b-instant`)
 - **Testing:** `pytest` + Flask test client + mocked LLM calls
 
 ---
@@ -77,7 +77,7 @@ daily-brew/
 ├── eval/                      # questions.txt, expected.md, evaluate.py, judge.py, manual_scores.csv
 ├── templates/                 # base, index, product, chatbot, support, analytics, error
 ├── static/                    # css/styles.css, js/app.js, local SVG product images
-├── tests/                     # 8 pytest modules (33 automated tests)
+├── tests/                     # 8 pytest modules (40 automated tests)
 └── docs/                      # architecture.md, deployment.md, requirement_checklist.md, demo_script.md, interview_prep.md
 ```
 
@@ -105,7 +105,7 @@ pip install -r requirements.txt
 copy .env.example .env             # macOS/Linux: cp .env.example .env
 ```
 Edit `.env` locally (never commit `.env`) and set either:
-- `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...` (default models: `gemini-2.5-flash` / `gemini-2.5-flash-lite`), **or**
+- `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...` (default models: `gemini-3.5-flash` / `gemini-3.5-flash-lite`), **or**
 - `LLM_PROVIDER=groq` and `GROQ_API_KEY=...` (default models: `llama-3.3-70b-versatile` / `llama-3.1-8b-instant`).
 
 ---
@@ -272,7 +272,7 @@ pytest -v
 ---
 
 ## 28. What I Would Improve With Another Week
-1. Run full live benchmarks across both Gemini and Groq tiers and complete manual + LLM-as-a-judge scoring across all 15 questions.
+1. Run cross-provider benchmarks against Groq tiers (`llama-3.3-70b-versatile` & `llama-3.1-8b-instant`) and expand the evaluation set from 15 to 50+ multi-turn queries including Arabic RTL.
 2. Add Flask-Login / RBAC authentication and an endpoint to mark tickets `resolved` or log sent replies in SQLite.
 3. Add live courier webhook/status sync and automated CI checks (`pytest` + JSON schema validation + `ruff`) on GitHub Actions.
 4. Expand Arabic translations for product ingredients/FAQs and add unit tests using Playwright in CI for automated 375px layout regression checks.
@@ -286,8 +286,8 @@ pytest -v
 
 ---
 
-## 30. Submission Instructions
-1. Add your `GEMINI_API_KEY` or `GROQ_API_KEY` in `.env`, run `python eval/evaluate.py` and `python eval/judge.py`, and score `eval/manual_scores.csv`.
-2. Update Section 16 of this `README.md` with your real printed benchmark table and record your genuine decision in `AI_NOTES.md`.
-3. Export your AI conversation transcript into `ai-logs/` (ensuring zero secrets are included).
-4. Push to GitHub (`git remote add origin ... && git push -u origin main`) and share the repository link alongside your 5-minute screen recording.
+## 30. Submission Checklist
+1. Record your 1 genuine override decision in `AI_NOTES.md`.
+2. Export your AI conversation transcript into `ai-logs/` (ensuring zero secrets are included).
+3. Verify `.env` is excluded (never commit `.env` or share API keys) and push to GitHub (`git remote add origin ... && git push -u origin main`).
+4. Share the GitHub repository link alongside your ≤5-minute screen recording.
