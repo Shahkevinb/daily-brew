@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# Daily Brew — AI Customer Assistant & Support Management System
+
 
 A complete, modular monolithic Flask application built for the **Daily Brew** D2C coffee brand take-home assignment, covering **Part B (Mandatory)**, **Part A**, **Part C**, all bonus requirements, and an **AI Performance Evaluation Dashboard**.
 
@@ -291,7 +290,7 @@ pytest -v
 1. Export your AI conversation transcript(s) into `ai-logs/` (ensuring zero secrets are included).
 2. Verify `.env` is excluded (never commit `.env` or share API keys) and push to GitHub (`git remote add origin ... && git push -u origin main`).
 3. Share the GitHub repository link alongside your ≤5-minute screen recording.
-=======
+
 # daily-brew
 AI-Powered Daily Brew – Smart Coffee Ordering and Customer Support Application
->>>>>>> 05949d6118e5ff41521f8636633ad544b9ee5673
+
