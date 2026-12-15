@@ -30,3 +30,12 @@ Thumbs.db
 # Temporary / scratch
 *.log
 tmp/
+
+
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+db.sqlite3
+
