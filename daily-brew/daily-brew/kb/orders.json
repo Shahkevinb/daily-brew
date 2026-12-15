@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kb-004",
+    "topic": "orders",
+    "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team.",
+    "keywords": ["order", "orders", "ship", "delivery", "pin code", "pincode", "status", "track", "where is my order", "kab aayega", "arrived", "delayed"],
+    "country": "all",
+    "is_fictional": false
+  },
+  {
+    "id": "kb-015",
+    "topic": "delivery-policies",
+    "text": "[Fictional assignment data] In India, shipping is free on orders of ₹499 or above (₹49 fee below ₹499) via Delhivery and BlueDart. In the UAE (Dubai & Abu Dhabi), delivery takes 1–3 business days with free shipping above AED 75 (AED 12 fee below AED 75).",
+    "keywords": ["delivery", "shipping fee", "free shipping", "courier", "delhivery", "bluedart", "dubai", "uae", "pincode", "shipping charge"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-016",
+    "topic": "order-cancellation",
+    "text": "[Fictional assignment data] You can cancel an order before it is packed or dispatched (usually within 4 hours of placing it) by sharing your order ID with our support team. Once shipped, orders cannot be cancelled mid-transit.",
+    "keywords": ["cancel", "cancellation", "stop order", "dispatched", "packed", "change order"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-017",
+    "topic": "refund-policies",
+    "text": "[Fictional assignment data] If your bottles arrive damaged, leaked, or expired, share a photo and order ID within 48 hours of delivery for a free replacement or full refund. Approved refunds are credited to the original payment method in 5–7 business days.",
+    "keywords": ["refund", "return", "damaged", "leaked", "broken", "replacement", "money back", "broken bottle"],
+    "country": "all",
+    "is_fictional": true
+  }
+]

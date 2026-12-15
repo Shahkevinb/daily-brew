@@ -1,0 +1,64 @@
+{
+  "timezone": "Asia/Kolkata",
+  "offers": [
+    {
+      "id": "offer-brew15-in",
+      "title": "Winter Cold Brew Festival — Flat 15% Off!",
+      "title_ar": "مهرجان القهوة الباردة — خصم 15%!",
+      "description": "Flat 15% off on all 6-pack Cold Brew boxes across India.",
+      "description_ar": "خصم 15% على جميع عبوات كولد برو 6 قطع.",
+      "discount_code": "BREW15",
+      "start_date": "2026-12-01T00:00:00+05:30",
+      "end_date": "2026-12-31T23:59:59+05:30",
+      "enabled": true,
+      "countries": ["india"],
+      "products": ["classic-cold-brew", "hazelnut-cold-brew"]
+    },
+    {
+      "id": "offer-dubai20-ae",
+      "title": "Dubai Launch Special — 20% Off Chilled Packs!",
+      "title_ar": "عرض إطلاق دبي الخاص — خصم 20%!",
+      "description": "[Fictional UAE Demo] Enjoy 20% off your first Dubai cold brew pack + free delivery over AED 75.",
+      "description_ar": "خصم 20% على أول عبوة كولد برو في دبي مع توصيل مجاني للطلبات فوق 75 درهم.",
+      "discount_code": "DUBAI20",
+      "start_date": "2026-12-01T00:00:00+04:00",
+      "end_date": "2026-12-31T23:59:59+04:00",
+      "enabled": true,
+      "countries": ["uae"],
+      "products": ["classic-cold-brew", "hazelnut-cold-brew"]
+    },
+    {
+      "id": "offer-expired-diwali",
+      "title": "Diwali Gift Box — Flat 25% Off",
+      "description": "Festive cold brew gift offer (already ended).",
+      "discount_code": "DIWALI25",
+      "start_date": "2026-10-15T00:00:00+05:30",
+      "end_date": "2026-11-05T23:59:59+05:30",
+      "enabled": true,
+      "countries": ["india"],
+      "products": ["classic-cold-brew", "hazelnut-cold-brew"]
+    },
+    {
+      "id": "offer-upcoming-newyear",
+      "title": "New Year Roast — Buy 2 Get 1 Free",
+      "description": "Upcoming January offer automatically hidden until start date.",
+      "discount_code": "NEWYEARB2G1",
+      "start_date": "2027-01-01T00:00:00+05:30",
+      "end_date": "2027-01-10T23:59:59+05:30",
+      "enabled": true,
+      "countries": ["india", "uae"],
+      "products": ["classic-cold-brew", "hazelnut-cold-brew"]
+    },
+    {
+      "id": "offer-disabled-flash",
+      "title": "Flash Sale 30% Off",
+      "description": "Manually disabled test offer.",
+      "discount_code": "FLASH30",
+      "start_date": "2026-12-01T00:00:00+05:30",
+      "end_date": "2026-12-31T23:59:59+05:30",
+      "enabled": false,
+      "countries": ["india", "uae"],
+      "products": ["classic-cold-brew"]
+    }
+  ]
+}

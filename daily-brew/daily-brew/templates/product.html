@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}{{ product.display_name }} — Daily Brew{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb & Product Switcher -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="{{ url_for('product.index', country=active_country, lang=active_lang) }}" style="color: var(--coffee);">Store</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ product.display_name }}</li>
+    </ol>
+  </nav>
+  <div class="d-flex flex-wrap gap-2">
+    {% for item in all_products %}
+    <a href="{{ url_for('product.product_detail', slug=item.slug, country=active_country, lang=active_lang) }}"
+       class="btn btn-sm {% if item.slug == product.slug %}btn-espresso{% else %}btn-outline-coffee{% endif %}">
+      {{ item.display_name }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Hero Product Section -->
+<section class="coffee-card p-3 p-md-4 mb-4">
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-6">
+      <div class="product-gallery-main p-3 text-center position-relative mb-3">
+        {% if product.discount_pct > 0 %}
+        <span class="badge badge-discount position-absolute top-0 end-0 m-3 fs-6">Save {{ product.discount_pct }}%</span>
+        {% endif %}
+        <img id="product-main-image" src="{{ product.images[0].src }}" alt="{{ product.images[0].alt }}" class="img-fluid" style="max-height: 360px;">
+      </div>
+      <div class="d-flex gap-2 justify-content-center">
+        {% for img in product.images %}
+        <button type="button"
+                class="gallery-thumb {% if loop.first %}active{% endif %}"
+                data-src="{{ img.src }}"
+                data-alt="{{ img.alt }}"
+                aria-label="Preview image {{ loop.index }}">
+          <img src="{{ img.src }}" alt="{{ img.alt }}" width="82" height="62" class="rounded">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="badge badge-espresso">{{ product.badge }}</span>
+        <span class="badge text-bg-light border">{{ product.display_size }}</span>
+        {% if product.availability.in_stock %}
+        <span class="badge text-bg-success"><i class="bi bi-check-circle me-1"></i>{{ ui_strings.get('in_stock_label', 'In Stock') }}</span>
+        {% else %}
+        <span class="badge text-bg-secondary">Out of Stock</span>
+        {% endif %}
+      </div>
+
+      <h1 class="h2 fw-bold font-serif-brand mb-2" style="color: var(--espresso);">{{ product.display_name }}</h1>
+      <p class="text-muted mb-3">{{ product.display_subtitle }}</p>
+
+      <div class="d-flex align-items-baseline gap-3 mb-3">
+        <span class="display-6 fw-bold" style="color: var(--espresso);">{{ product.currency_symbol }}{{ product.price }}</span>
+        {% if product.mrp > product.price %}
+        <span class="fs-5 text-muted text-decoration-line-through">{{ product.currency_symbol }}{{ product.mrp }}</span>
+        <span class="badge badge-discount">{{ product.discount_pct }}% OFF</span>
+        {% endif %}
+      </div>
+
+      {% if product_offer %}
+      <div class="alert py-2 px-3 mb-3 small" style="background-color: #FAF1E6; border: 1px dashed var(--caramel); color: var(--espresso);">
+        <i class="bi bi-tag-fill me-1" style="color: var(--caramel);"></i>
+        <strong>{{ product_offer.title_ar if active_lang == 'ar' and product_offer.title_ar else product_offer.title }}</strong> —
+        Use code <code>{{ product_offer.discount_code }}</code>
+      </div>
+      {% endif %}
+
+      <p class="mb-3">{{ product.description }}</p>
+
+      <div class="small text-muted mb-4">
+        <div><i class="bi bi-truck me-2" style="color: var(--coffee);"></i>{{ country_cfg.delivery_timeline }}</div>
+        <div class="mt-1"><i class="bi bi-shield-check me-2" style="color: var(--coffee);"></i>{{ country_cfg.shipping_policy }}</div>
+      </div>
+
+      <div class="d-grid d-sm-flex gap-2">
+        <a href="{{ url_for('chatbot.chat_page', country=active_country, lang=active_lang) }}" class="btn btn-espresso btn-lg px-4">
+          <i class="bi bi-chat-dots me-2"></i>Ask Brew Buddy About This Pack
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Key Benefits -->
+<section class="mb-4">
+  <h2 class="h4 fw-bold font-serif-brand mb-3" style="color: var(--espresso);">{{ ui_strings.get('benefits_title', 'Why Daily Brew?') }}</h2>
+  <div class="row g-3">
+    {% for benefit in product.benefits %}
+    <div class="col-md-4">
+      <div class="benefit-pill p-3 p-md-4 h-100">
+        <h3 class="h6 fw-bold mb-2" style="color: var(--espresso);"><i class="bi bi-check2-circle me-2" style="color: var(--caramel);"></i>{{ benefit.title }}</h3>
+        <p class="small text-muted mb-0">{{ benefit.detail }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Ingredients & How to Serve -->
+<section class="row g-4 mb-4">
+  <div class="col-lg-5">
+    <div class="coffee-card p-4 h-100">
+      <h2 class="h5 fw-bold font-serif-brand mb-3" style="color: var(--espresso);"><i class="bi bi-droplet-half me-2" style="color: var(--caramel);"></i>{{ ui_strings.get('ingredients_title', 'Ingredients') }}</h2>
+      <p class="mb-0">{{ product.ingredients }}</p>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="coffee-card p-4 h-100">
+      <h2 class="h5 fw-bold font-serif-brand mb-3" style="color: var(--espresso);"><i class="bi bi-cup-straw me-2" style="color: var(--caramel);"></i>{{ ui_strings.get('serve_title', 'How to Serve') }}</h2>
+      <ol class="mb-0 ps-3">
+        {% for step in product.how_to_serve %}
+        <li class="mb-2">{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FAQs Accordion -->
+<section class="coffee-card p-4 mb-4">
+  <h2 class="h4 fw-bold font-serif-brand mb-3" style="color: var(--espresso);">{{ ui_strings.get('faq_title', 'Frequently Asked Questions') }}</h2>
+  <div class="accordion" id="productFaqAccordion">
+    {% for faq in product.faqs %}
+    <div class="accordion-item">
+      <h3 class="accordion-header" id="faqHeading{{ loop.index }}">
+        <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faqCollapse{{ loop.index }}">
+          {{ faq.question }}
+        </button>
+      </h3>
+      <div id="faqCollapse{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" aria-labelledby="faqHeading{{ loop.index }}" data-bs-parent="#productFaqAccordion">
+        <div class="accordion-body text-muted">{{ faq.answer }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Reviews Block -->
+<section class="coffee-card p-4 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="h4 fw-bold font-serif-brand mb-0" style="color: var(--espresso);">{{ ui_strings.get('reviews_title', 'Customer Reviews') }}</h2>
+    <span class="badge text-bg-light border text-muted text-wrap text-start">{{ product.reviews_disclaimer }}</span>
+  </div>
+  <div class="row g-3">
+    {% for review in product.reviews %}
+    <div class="col-md-4">
+      <div class="p-3 rounded-3 h-100" style="background-color: var(--cream); border: 1px solid var(--beige);">
+        <div class="mb-2" style="color: var(--caramel);" aria-label="{{ review.rating }} out of 5 stars">
+          {% for _ in range(review.rating) %}<i class="bi bi-star-fill"></i>{% endfor %}
+        </div>
+        <p class="small mb-2">"{{ review.comment }}"</p>
+        <div class="small fw-semibold" style="color: var(--espresso);">{{ review.author }} • {{ review.city }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Switch to Other Product -->
+{% if other_products %}
+<section class="coffee-card p-4">
+  <h2 class="h5 fw-bold font-serif-brand mb-3" style="color: var(--espresso);">Also Try From Daily Brew</h2>
+  <div class="row g-3">
+    {% for other in other_products %}
+    <div class="col-md-6">
+      <div class="d-flex align-items-center gap-3 p-2 rounded-3 border" style="border-color: var(--beige) !important;">
+        <img src="{{ other.images[0].src }}" alt="{{ other.display_name }}" width="88" height="66" class="rounded">
+        <div class="flex-grow-1">
+          <div class="fw-bold" style="color: var(--espresso);">{{ other.display_name }}</div>
+          <div class="small text-muted">{{ other.display_size }} • {{ other.currency_symbol }}{{ other.price }}</div>
+        </div>
+        <a href="{{ url_for('product.product_detail', slug=other.slug, country=active_country, lang=active_lang) }}" class="btn btn-sm btn-outline-coffee">View</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Daily Brew Classic Cold Brew 6-pack">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#E8D8C4"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2B1A16"/>
+      <stop offset="50%" stop-color="#4A2E28"/>
+      <stop offset="100%" stop-color="#1E110E"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="24" fill="url(#bg)"/>
+  <ellipse cx="320" cy="410" rx="210" ry="26" fill="#C68B59" opacity="0.25"/>
+  <!-- Left background bottle -->
+  <g transform="translate(135, 95) scale(0.86)" opacity="0.88">
+    <rect x="26" y="0" width="48" height="22" rx="6" fill="#C68B59"/>
+    <path d="M28 22 L72 22 L88 78 L88 285 Q88 308 65 308 L35 308 Q12 308 12 285 L12 78 Z" fill="url(#bottle)"/>
+    <rect x="16" y="120" width="68" height="120" rx="8" fill="#FFF8F0"/>
+    <text x="50" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#3E2723">DAILY</text>
+    <text x="50" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#3E2723">BREW</text>
+    <rect x="24" y="195" width="52" height="3" fill="#C68B59"/>
+    <text x="50" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6F4E37">CLASSIC</text>
+  </g>
+  <!-- Right background bottle -->
+  <g transform="translate(415, 95) scale(0.86)" opacity="0.88">
+    <rect x="26" y="0" width="48" height="22" rx="6" fill="#C68B59"/>
+    <path d="M28 22 L72 22 L88 78 L88 285 Q88 308 65 308 L35 308 Q12 308 12 285 L12 78 Z" fill="url(#bottle)"/>
+    <rect x="16" y="120" width="68" height="120" rx="8" fill="#FFF8F0"/>
+    <text x="50" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#3E2723">DAILY</text>
+    <text x="50" y="182" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#3E2723">BREW</text>
+    <rect x="24" y="195" width="52" height="3" fill="#C68B59"/>
+    <text x="50" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6F4E37">CLASSIC</text>
+  </g>
+  <!-- Center hero bottle -->
+  <g transform="translate(260, 62)">
+    <rect x="34" y="0" width="52" height="24" rx="6" fill="#3E2723"/>
+    <rect x="38" y="4" width="44" height="6" rx="3" fill="#C68B59"/>
+    <path d="M36 24 L84 24 L106 90 L106 318 Q106 346 78 346 L42 346 Q14 346 14 318 L14 90 Z" fill="url(#bottle)"/>
+    <path d="M28 96 L38 96 L38 310 L28 310 Z" fill="#FFFFFF" opacity="0.08"/>
+    <rect x="20" y="125" width="80" height="150" rx="10" fill="#FFF8F0"/>
+    <rect x="20" y="125" width="80" height="14" rx="4" fill="#C68B59"/>
+    <text x="60" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3E2723">DAILY</text>
+    <text x="60" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#3E2723">BREW</text>
+    <line x1="32" y1="198" x2="88" y2="198" stroke="#C68B59" stroke-width="2"/>
+    <text x="60" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#6F4E37">CLASSIC</text>
+    <text x="60" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#6F4E37">COLD BREW</text>
+    <text x="60" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3E2723">100% ARABICA • 200 ML</text>
+  </g>
+  <!-- Pack badge -->
+  <rect x="442" y="38" width="152" height="40" rx="20" fill="#3E2723"/>
+  <text x="518" y="63" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFF8F0">200 ML × 6 PACK</text>
+</svg>
