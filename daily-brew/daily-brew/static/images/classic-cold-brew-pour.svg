@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Daily Brew Classic Cold Brew over ice">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#E8D8C4"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6F4E37"/>
+      <stop offset="100%" stop-color="#2B1813"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="24" fill="url(#bg2)"/>
+  <ellipse cx="320" cy="410" rx="145" ry="20" fill="#3E2723" opacity="0.18"/>
+  <!-- Tall glass -->
+  <path d="M225 110 L415 110 L388 395 Q386 410 370 410 L270 410 Q254 410 252 395 Z" fill="#FFFFFF" fill-opacity="0.65" stroke="#C68B59" stroke-width="4"/>
+  <!-- Coffee fill -->
+  <path d="M236 165 L404 165 L382 390 Q380 400 368 400 L272 400 Q260 400 258 390 Z" fill="url(#coffee)"/>
+  <!-- Ice cubes -->
+  <rect x="258" y="185" width="48" height="46" rx="8" transform="rotate(-12 282 208)" fill="#FFF8F0" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="322" y="176" width="50" height="48" rx="8" transform="rotate(14 347 200)" fill="#FFF8F0" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="288" y="236" width="46" height="46" rx="8" transform="rotate(6 311 259)" fill="#FFF8F0" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Crema highlight -->
+  <ellipse cx="320" cy="165" rx="84" ry="11" fill="#C68B59" opacity="0.6"/>
+  <rect x="44" y="40" width="210" height="40" rx="20" fill="#6F4E37"/>
+  <text x="149" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFF8F0">16-HR COLD STEEPED</text>
+</svg>

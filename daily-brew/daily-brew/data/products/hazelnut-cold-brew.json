@@ -1,0 +1,87 @@
+{
+  "slug": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "name_ar": "ديلي برو كولد برو بالبندق",
+  "subtitle": "Velvety Chikmagalur Arabica infused with roasted hazelnut aroma",
+  "subtitle_ar": "قهوة أرابيكا مخمرة على البارد بنكهة البندق المحمص الطبيعية",
+  "size": "200 ml × 6 pack",
+  "size_ar": "200 مل × 6 عبوات",
+  "badge": "Customer Favourite",
+  "price": 599,
+  "mrp": 660,
+  "availability": {
+    "in_stock": true,
+    "status_text": "In Stock — Ships chilled in 1–2 business days"
+  },
+  "images": [
+    {
+      "src": "/static/images/hazelnut-cold-brew-main.svg",
+      "alt": "Daily Brew Hazelnut Cold Brew 200 ml 6-pack bottles"
+    },
+    {
+      "src": "/static/images/hazelnut-cold-brew-pour.svg",
+      "alt": "Daily Brew Hazelnut Cold Brew served chilled over ice"
+    }
+  ],
+  "description": "Crafted for coffee lovers who enjoy a nutty cafe finish without syrup overload. Our 16-hour Chikmagalur Arabica cold brew is delicately infused with natural roasted hazelnut essence—zero added sugar and completely dairy-free. (Fictional assignment demonstration product.)",
+  "benefits": [
+    {
+      "title": "Natural Roasted Hazelnut Aroma",
+      "detail": "Infused with natural hazelnut flavouring for a warm nutty finish and zero syrupy sweetness."
+    },
+    {
+      "title": "Zero Sugar, Dairy-Free",
+      "detail": "Enjoy guilt-free cafe flavour at home—vegan-friendly with no preservatives or artificial sweeteners."
+    },
+    {
+      "title": "Versatile Iced Dessert Base",
+      "detail": "Tastes great black over ice or paired with almond milk, oat milk, or a dash of cinnamon."
+    }
+  ],
+  "ingredients": "Filtered Water, 100% Single-Origin Roasted Arabica Coffee (Chikmagalur), Natural Hazelnut Flavouring. Zero added sugar, dairy-free (Vegan-friendly).",
+  "how_to_serve": [
+    "Store chilled at 2–6°C before opening.",
+    "Shake well to blend the natural hazelnut aroma.",
+    "Serve over ice as-is, or blend with 60 ml cold almond or dairy milk for a creamy hazelnut iced latte.",
+    "Once opened, refrigerate and consume within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "Is Daily Brew Hazelnut Cold Brew sweetened with syrup?",
+      "answer": "No, it has zero added sugar and zero artificial sweeteners—only natural roasted hazelnut aroma."
+    },
+    {
+      "question": "Does the Hazelnut Cold Brew contain dairy?",
+      "answer": "No, it is completely dairy-free and vegan-friendly. Note that it uses natural hazelnut flavouring."
+    },
+    {
+      "question": "How many bottles come in one pack and what is the shelf life?",
+      "answer": "Each pack contains six 200 ml bottles (1.2 L total). Unopened bottles last 90 days refrigerated; finish within 7 days after opening."
+    },
+    {
+      "question": "How much caffeine does each bottle contain?",
+      "answer": "Like our Classic Cold Brew, each 200 ml bottle contains about 150 mg of natural caffeine."
+    }
+  ],
+  "reviews_disclaimer": "Customer reviews below are fictional demonstration data created for this assignment.",
+  "reviews": [
+    {
+      "author": "Kabir V.",
+      "city": "Pune",
+      "rating": 5,
+      "comment": "Smells like freshly roasted hazelnuts the moment you pop the cap. Zero bitterness!"
+    },
+    {
+      "author": "Divya N.",
+      "city": "Delhi",
+      "rating": 5,
+      "comment": "Finally a flavoured cold brew that isn't loaded with sugar. Amazing with chilled almond milk."
+    },
+    {
+      "author": "Arjun P.",
+      "city": "Chennai",
+      "rating": 4,
+      "comment": "Great afternoon pick-me-up. The nutty aroma makes black coffee super easy to drink."
+    }
+  ]
+}

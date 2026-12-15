@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+{% block title %}Support & Order Tracking Tool — Daily Brew{% endblock %}
+
+{% block content %}
+<div class="alert alert-warning d-flex align-items-center gap-2 small mb-4" role="alert">
+  <i class="bi bi-shield-lock-fill fs-5"></i>
+  <div>
+    <strong>Internal Support Tool (Local Demonstration Only):</strong> Authentication is omitted for local demo review. Before any public/production deployment, enforce SSO / role-based authentication and HTTPS.
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Sidebar Navigation -->
+  <aside class="col-lg-3">
+    <div class="support-sidebar p-3 sticky-lg-top" style="top: 76px;">
+      <h1 class="h5 fw-bold font-serif-brand mb-3 px-2"><i class="bi bi-headset me-2" style="color: var(--caramel);"></i>Support Ops</h1>
+      <nav class="nav flex-column gap-1" aria-label="Support dashboard sections">
+        <a class="nav-link active" href="#search-section"><i class="bi bi-search me-2"></i>Customer Lookup</a>
+        <a class="nav-link" href="#tickets-section"><i class="bi bi-ticket-detailed me-2"></i>Open Tickets ({{ metrics.open_tickets }})</a>
+        <a class="nav-link" href="#delayed-section"><i class="bi bi-exclamation-triangle me-2"></i>Delayed &gt; 7 Days ({{ metrics.delayed_shipments }})</a>
+        <a class="nav-link" href="#orders-section"><i class="bi bi-table me-2"></i>All Orders ({{ metrics.total_orders }})</a>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="col-lg-9">
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-3">
+          <div class="small text-muted">Total Orders</div>
+          <div class="h3 fw-bold mb-0" style="color: var(--espresso);">{{ metrics.total_orders }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card p-3">
+          <div class="small text-muted">Open Tickets</div>
+          <div class="h3 fw-bold mb-0" style="color: var(--espresso);">{{ metrics.open_tickets }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card kpi-card-alert p-3">
+          <div class="small text-muted">Delayed (&gt;7d Shipped)</div>
+          <div class="h3 fw-bold mb-0 text-danger">{{ metrics.delayed_shipments }}</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card kpi-card-alert p-3">
+          <div class="small text-muted">Multi-Ticket Customers</div>
+          <div class="h3 fw-bold mb-0 text-danger">{{ metrics.multi_ticket_customers }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Section -->
+    <section id="search-section" class="coffee-card p-4 mb-4">
+      <h2 class="h5 fw-bold font-serif-brand mb-3" style="color: var(--espresso);">Order & Customer Search</h2>
+      <form method="get" action="{{ url_for('support.support_dashboard') }}" class="row g-2 mb-3">
+        <div class="col-sm-9">
+          <label for="support-search-input" class="visually-hidden">Search by phone number, Order ID, or AWB</label>
+          <input id="support-search-input" name="q" type="text" class="form-control"
+                 value="{{ query }}"
+                 placeholder="Enter phone (9876500011), Order ID (DB10231), or AWB (DL883201)">
+        </div>
+        <div class="col-sm-3 d-grid">
+          <button type="submit" class="btn btn-espresso"><i class="bi bi-search me-1"></i>Search</button>
+        </div>
+      </form>
+      <div class="small text-muted">
+        Quick try:
+        <a href="{{ url_for('support.support_dashboard', q='9876500011') }}" class="me-2">9876500011 (Asha R)</a>
+        <a href="{{ url_for('support.support_dashboard', q='DB10231') }}" class="me-2">DB10231</a>
+        <a href="{{ url_for('support.support_dashboard', q='BD772110') }}">BD772110 (AWB)</a>
+      </div>
+
+      {% if search_result is not none %}
+      <hr>
+      {% if not search_result.valid %}
+        <div class="alert alert-danger mb-0">{{ search_result.error }}</div>
+      {% elif not search_result.found %}
+        <div class="alert alert-secondary mb-0">No orders found matching <strong>{{ search_result.query }}</strong>.</div>
+      {% else %}
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+          <div>
+            <strong>Customer:</strong> {{ search_result.customer_name }} ({{ search_result.customer_phone }})
+            <span class="badge text-bg-light border ms-2">Matched by {{ search_result.matched_by }}</span>
+          </div>
+          <span class="badge badge-espresso">{{ search_result.orders|length }} orders (newest first)</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Created</th>
+                <th>Shipped</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Courier / AWB</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in search_result.orders %}
+              <tr>
+                <td class="fw-semibold">{{ o.order_id }}</td>
+                <td class="small">{{ o.created_at[:10] }}</td>
+                <td class="small">{{ o.shipped_at[:10] if o.shipped_at else '—' }}</td>
+                <td class="small">{{ o['items'] }}</td>
+                <td>₹{{ o.total|int }}</td>
+                <td><span class="badge status-badge-{{ o.status }}">{{ o.status }}</span></td>
+                <td class="small">{{ o.courier or '—' }} {% if o.awb %}({{ o.awb }}){% endif %}</td>
+                <td>
+                  {% if o.is_delayed %}
+                  <span class="badge text-bg-danger">Delayed &gt; 7d ({{ o.days_since_shipped }}d)</span>
+                  {% else %}
+                  <span class="text-muted small">OK</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+      {% endif %}
+    </section>
+
+    <!-- Open Tickets & Suggested Replies -->
+    <section id="tickets-section" class="coffee-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h2 class="h5 fw-bold font-serif-brand mb-0" style="color: var(--espresso);">Open Tickets & Editable Suggested Replies</h2>
+        <span class="small text-muted">Showing latest {{ open_tickets|length }} open tickets</span>
+      </div>
+      {% if not open_tickets %}
+        <div class="alert alert-success mb-0">No open support tickets right now!</div>
+      {% else %}
+        <div class="d-flex flex-column gap-3">
+          {% for t in open_tickets %}
+          <div class="p-3 rounded-3 border {% if t.has_multiple_open_tickets or t.has_delayed_order %}border-danger-subtle{% endif %}" style="background-color: #FFFDF9;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div>
+                <span class="badge badge-espresso">{{ t.ticket_id }}</span>
+                <strong class="ms-1">{{ t.customer_name }}</strong>
+                <span class="text-muted small">({{ t.customer_phone }} • {{ t.channel }} • {{ t.created_at[:16].replace('T', ' ') }})</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1">
+                {% if t.has_multiple_open_tickets %}
+                <span class="badge text-bg-warning text-dark"><i class="bi bi-exclamation-circle me-1"></i>{{ t.open_ticket_count }} Open Tickets</span>
+                {% endif %}
+                {% if t.has_delayed_order %}
+                <span class="badge text-bg-danger"><i class="bi bi-clock-history me-1"></i>Delayed &gt; 7 Days</span>
+                {% endif %}
+                {% if t.latest_order %}
+                <span class="badge status-badge-{{ t.latest_order.status }}">Latest: {{ t.latest_order.order_id }} ({{ t.latest_order.status }})</span>
+                {% else %}
+                <span class="badge text-bg-secondary">No Order Found</span>
+                {% endif %}
+              </div>
+            </div>
+            <p class="small mb-2 p-2 rounded bg-white border"><strong>Customer Message:</strong> "{{ t.message }}"</p>
+            <label for="reply-{{ t.ticket_id }}" class="form-label small fw-semibold mb-1">Suggested Reply (editable before sending):</label>
+            <textarea id="reply-{{ t.ticket_id }}" class="form-control reply-textarea mb-2" rows="3">{{ t.suggested_reply }}</textarea>
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="{{ url_for('support.support_dashboard', q=t.customer_phone) }}" class="small" style="color: var(--coffee);">View full customer history</a>
+              <button type="button" class="btn btn-sm btn-espresso copy-reply-btn" data-target="reply-{{ t.ticket_id }}">
+                <i class="bi bi-clipboard me-1"></i>Copy Reply
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+
+    <!-- Delayed Shipments (>7 days) -->
+    <section id="delayed-section" class="coffee-card p-4 mb-4">
+      <h2 class="h5 fw-bold font-serif-brand mb-3 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delayed Shipments (Shipped &gt; 7 Days Ago, Not Delivered)</h2>
+      {% if not delayed_orders %}
+        <div class="alert alert-success mb-0">No delayed shipments detected.</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Shipped At</th>
+                <th>Days Elapsed</th>
+                <th>Courier / AWB</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in delayed_orders %}
+              <tr>
+                <td class="fw-semibold">{{ d.order_id }}</td>
+                <td class="small">{{ d.customer_name }}</td>
+                <td class="small">{{ d.customer_phone }}</td>
+                <td class="small">{{ d.shipped_at[:10] }}</td>
+                <td><span class="badge text-bg-danger">{{ d.days_since_shipped }} days</span></td>
+                <td class="small">{{ d.courier }} ({{ d.awb }})</td>
+                <td><a href="{{ url_for('support.support_dashboard', q=d.order_id) }}" class="btn btn-xs btn-outline-coffee py-0 px-2 small">Inspect</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </section>
+
+    <!-- Paginated Order History -->
+    <section id="orders-section" class="coffee-card p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h5 fw-bold font-serif-brand mb-0" style="color: var(--espresso);">Order History</h2>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Filter orders by status">
+          {% for st in ['all', 'packed', 'shipped', 'delivered', 'returned'] %}
+          <a href="{{ url_for('support.support_dashboard', status=st, page=1) }}"
+             class="btn {% if paginated.status_filter == st %}btn-espresso{% else %}btn-outline-coffee{% endif %}">{{ st|capitalize }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Created</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Courier / AWB</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in paginated.orders %}
+            <tr>
+              <td class="fw-semibold"><a href="{{ url_for('support.support_dashboard', q=o.order_id) }}">{{ o.order_id }}</a></td>
+              <td class="small">{{ o.customer_name }} ({{ o.customer_phone }})</td>
+              <td class="small">{{ o.created_at[:10] }}</td>
+              <td class="small">{{ o['items'] }}</td>
+              <td>₹{{ o.total|int }}</td>
+              <td>
+                <span class="badge status-badge-{{ o.status }}">{{ o.status }}</span>
+                {% if o.is_delayed %}<span class="badge text-bg-danger ms-1">Delayed</span>{% endif %}
+              </td>
+              <td class="small">{{ o.courier or '—' }} {% if o.awb %}({{ o.awb }}){% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <nav aria-label="Orders pagination" class="d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Page {{ paginated.page }} of {{ paginated.total_pages }} ({{ paginated.total }} orders)</span>
+        <div class="btn-group btn-group-sm">
+          {% if paginated.page > 1 %}
+          <a class="btn btn-outline-coffee" href="{{ url_for('support.support_dashboard', status=paginated.status_filter, page=paginated.page - 1) }}#orders-section">Previous</a>
+          {% endif %}
+          {% if paginated.page < paginated.total_pages %}
+          <a class="btn btn-outline-coffee" href="{{ url_for('support.support_dashboard', status=paginated.status_filter, page=paginated.page + 1) }}#orders-section">Next</a>
+          {% endif %}
+        </div>
+      </nav>
+    </section>
+  </div>
+</div>
+{% endblock %}

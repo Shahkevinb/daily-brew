@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "reason": null,
+  "generated_at": "2026-12-14T08:31:23.312925+00:00",
+  "provider": "gemini",
+  "pricing_date": "2026-12-12",
+  "usd_to_inr": 92.5,
+  "baseline": {
+    "version": "Baseline",
+    "total_questions": 15,
+    "successful_responses": 15,
+    "failed_calls": 0,
+    "failures": [],
+    "total_input_tokens": 46672,
+    "total_output_tokens": 5310,
+    "avg_input_tokens": 3111.47,
+    "avg_output_tokens": 354.0,
+    "total_cost_usd": 0.039266,
+    "total_cost_inr": 3.6321,
+    "est_cost_per_1000_inr": 242.14,
+    "avg_latency_s": 3.35,
+    "api_calls_made": 15,
+    "api_calls_avoided": 0,
+    "cache_hits": 0,
+    "model_usage": {
+      "gemini-3-flash-preview": 15
+    },
+    "good_answers": 14,
+    "accuracy_pct": 93.3
+  },
+  "optimized": {
+    "version": "Optimized (Cold Cache)",
+    "total_questions": 15,
+    "successful_responses": 15,
+    "failed_calls": 0,
+    "failures": [],
+    "total_input_tokens": 7546,
+    "total_output_tokens": 2137,
+    "avg_input_tokens": 503.07,
+    "avg_output_tokens": 142.47,
+    "total_cost_usd": 0.008803,
+    "total_cost_inr": 0.8143,
+    "est_cost_per_1000_inr": 54.29,
+    "avg_latency_s": 2.16,
+    "api_calls_made": 14,
+    "api_calls_avoided": 1,
+    "cache_hits": 0,
+    "model_usage": {
+      "gemini-3-flash-preview": 4,
+      "gemini-3.5-flash-lite": 10,
+      "rule-based": 1
+    },
+    "good_answers": 15,
+    "accuracy_pct": 100.0
+  },
+  "token_reduction_pct": 81.37,
+  "cost_reduction_pct": 77.58,
+  "cache_experiment": {
+    "version": "Repeated-Question Cache Experiment (10 queries: 5 cold + 5 warm)",
+    "total_questions": 10,
+    "successful_responses": 10,
+    "failed_calls": 0,
+    "failures": [],
+    "total_input_tokens": 2841,
+    "total_output_tokens": 244,
+    "avg_input_tokens": 284.1,
+    "avg_output_tokens": 24.4,
+    "total_cost_usd": 0.001462,
+    "total_cost_inr": 0.1353,
+    "est_cost_per_1000_inr": 13.53,
+    "avg_latency_s": 1.29,
+    "api_calls_made": 5,
+    "api_calls_avoided": 5,
+    "cache_hits": 5,
+    "model_usage": {
+      "gemini-3.5-flash-lite": 10
+    }
+  }
+}

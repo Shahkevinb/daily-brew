@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+*.key
+*.pem
+
+# Local SQLite databases (recreated via scripts/initialize_db.py)
+*.db
+*.sqlite
+*.sqlite3
+database/*.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary / scratch
+*.log
+tmp/
+
+
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+db.sqlite3
+

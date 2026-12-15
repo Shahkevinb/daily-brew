@@ -1,0 +1,58 @@
+{
+  "country_code": "uae",
+  "country_name": "UAE (Dubai)",
+  "flag": "AE",
+  "is_fictional_demo": true,
+  "currency": "AED",
+  "currency_symbol": "AED ",
+  "default_language": "en",
+  "supported_languages": ["en", "ar"],
+  "delivery_timeline": "[Fictional UAE Demo] Orders ship within 24 hours; delivery takes 1–3 business days across Dubai & Abu Dhabi.",
+  "shipping_policy": "[Fictional UAE Demo] Free chilled delivery on orders of AED 75 or above (AED 12 fee below AED 75).",
+  "payment_methods": "[Fictional UAE Demo] Visa, Mastercard, Apple Pay, and Cash on Delivery across UAE.",
+  "support_hours": "Monday–Saturday, 9:00 AM – 7:00 PM GST",
+  "support_email": "dubai-support@dailybrew.example",
+  "pricing": {
+    "classic-cold-brew": { "price": 45, "mrp": 52 },
+    "hazelnut-cold-brew": { "price": 49, "mrp": 56 },
+    "arabica-beans": { "price": 34, "mrp": 40 },
+    "instant-coffee": { "price": 22, "mrp": 26 }
+  },
+  "ui": {
+    "en": {
+      "dir": "ltr",
+      "tagline": "Chilled Chikmagalur Arabica cold brew, delivered across Dubai (Demo)",
+      "chatbot_welcome": "Marhaba! I'm Brew Buddy (Dubai Edition). Ask me about Daily Brew AED pricing, UAE delivery, brewing, storage, or caffeine.",
+      "suggested_questions": [
+        "What is the price of Classic Cold Brew in UAE?",
+        "How fast is delivery in Dubai?",
+        "How long does cold brew last after opening?",
+        "Are Daily Brew cold brews vegan?",
+        "Where is my order?"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "tagline": "قهوة كولد برو مختصة من أرابيكا تشيكماغالور، تُوصل مبردة في دبي (عرض تجريبي)",
+      "hero_badge": "إصدار دبي التجريبي",
+      "benefits_title": "لماذا ستحبها",
+      "ingredients_title": "المكونات",
+      "serve_title": "طريقة التقديم",
+      "faq_title": "الأسئلة الشائعة",
+      "reviews_title": "آراء العملاء (بيانات تجريبية)",
+      "in_stock_label": "متوفر للتوصيل في دبي",
+      "offer_badge": "عرض حصري",
+      "chatbot_title": "مساعد Brew Buddy",
+      "chatbot_placeholder": "اكتب سؤالك هنا (بالعربية أو الإنجليزية)...",
+      "send_label": "إرسال",
+      "clear_label": "مسح المحادثة",
+      "chatbot_welcome": "مرحباً! أنا Brew Buddy (نسخة دبي التجريبية). اسألني عن منتجات Daily Brew، الأسعار بالدرهم الإماراتي، التوصيل في الإمارات، التخزين أو الكافيين.",
+      "suggested_questions": [
+        "كم سعر كولد برو الكلاسيكي في الإمارات؟",
+        "كم تستغرق مدة التوصيل في دبي؟",
+        "كم مدة صلاحية القهوة بعد الفتح؟",
+        "أين طلبي؟"
+      ]
+    }
+  }
+}

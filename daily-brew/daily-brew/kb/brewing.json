@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kb-002",
+    "topic": "brewing",
+    "text": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "keywords": ["cold brew", "brewing", "brew", "steep", "coarse", "ratio", "water", "fridge", "how to make", "kaise banaye"],
+    "country": "all",
+    "is_fictional": false
+  },
+  {
+    "id": "kb-006",
+    "topic": "cold-brew-preparation",
+    "text": "[Fictional assignment data] Daily Brew Classic and Hazelnut Cold Brew bottles (200 ml) are ready to drink—just shake gently, pour over ice, and enjoy straight or topped with 50 ml milk or oat milk. Do not boil ready-to-drink cold brew.",
+    "keywords": ["cold brew", "ready to drink", "serve", "ice", "milk", "oat milk", "shake", "heat", "boil", "bottle", "pine ka tarika"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-007",
+    "topic": "coffee-bean-preparation",
+    "text": "[Fictional assignment data] For Daily Brew 100% Arabica coffee beans, use 15 g freshly ground coffee per 250 ml hot water (92–96°C) for pour-over or French press. Steep French press for 4 minutes before plunging.",
+    "keywords": ["beans", "coffee beans", "arabica", "french press", "pour over", "grind", "hot water", "prepare", "brew beans"],
+    "country": "all",
+    "is_fictional": true
+  },
+  {
+    "id": "kb-008",
+    "topic": "instant-coffee-preparation",
+    "text": "[Fictional assignment data] For Daily Brew Instant Coffee, dissolve 1 teaspoon (about 2 g) in 150 ml hot water or warm milk and stir well. For iced coffee, dissolve in 30 ml warm water first, then add cold milk and ice.",
+    "keywords": ["instant coffee", "teaspoon", "hot water", "milk", "iced coffee", "dissolve", "prepare", "how to make instant"],
+    "country": "all",
+    "is_fictional": true
+  }
+]

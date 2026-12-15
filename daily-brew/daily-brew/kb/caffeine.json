@@ -1,0 +1,18 @@
+[
+  {
+    "id": "kb-005",
+    "topic": "caffeine",
+    "text": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.",
+    "keywords": ["caffeine", "mg", "cold brew", "instant coffee", "bottle", "cup", "strong", "kitna caffeine"],
+    "country": "all",
+    "is_fictional": false
+  },
+  {
+    "id": "kb-014",
+    "topic": "caffeine-information",
+    "text": "[Fictional assignment data] A 250 ml cup brewed from Daily Brew Arabica coffee beans contains roughly 95–120 mg caffeine depending on brew strength. Daily Brew currently does not sell decaf products, and all standard items contain natural caffeine.",
+    "keywords": ["caffeine", "decaf", "decaffeinated", "beans caffeine", "arabica", "natural caffeine", "caffeine free"],
+    "country": "all",
+    "is_fictional": true
+  }
+]

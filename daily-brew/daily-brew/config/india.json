@@ -1,0 +1,46 @@
+{
+  "country_code": "india",
+  "country_name": "India",
+  "flag": "IN",
+  "currency": "INR",
+  "currency_symbol": "₹",
+  "default_language": "en",
+  "supported_languages": ["en", "hinglish"],
+  "delivery_timeline": "Orders ship in 1–2 business days; delivery takes 3–7 business days depending on pin code.",
+  "shipping_policy": "Free shipping on orders of ₹499 or above (₹49 fee below ₹499) via Delhivery and BlueDart.",
+  "payment_methods": "UPI, Credit/Debit Cards, Net Banking, and Cash on Delivery (up to ₹2,000).",
+  "support_hours": "Monday–Saturday, 9:00 AM – 7:00 PM IST",
+  "support_email": "support@dailybrew.example",
+  "pricing": {
+    "classic-cold-brew": { "price": 540, "mrp": 600 },
+    "hazelnut-cold-brew": { "price": 599, "mrp": 660 },
+    "arabica-beans": { "price": 399, "mrp": 450 },
+    "instant-coffee": { "price": 249, "mrp": 299 }
+  },
+  "ui": {
+    "en": {
+      "dir": "ltr",
+      "tagline": "Small-batch Chikmagalur cold brew delivered fresh across India",
+      "chatbot_welcome": "Hi! I'm Brew Buddy. Ask me anything about Daily Brew products, brewing, storage, caffeine, offers, or orders (English or Hinglish).",
+      "suggested_questions": [
+        "How do I make cold brew at home?",
+        "Cold brew open karne ke baad kitne din chalega?",
+        "How much caffeine is in the 200 ml cold brew?",
+        "Where is my order?",
+        "Is it okay to drink coffee during pregnancy?"
+      ]
+    },
+    "hinglish": {
+      "dir": "ltr",
+      "tagline": "Chikmagalur ki fresh cold brew, seedha aapke ghar tak",
+      "chatbot_welcome": "Namaste! Main Brew Buddy hoon. Aap mujhse Daily Brew products, brewing, storage, caffeine, offers ya orders ke baare mein English ya Hinglish mein pooch sakte hain.",
+      "suggested_questions": [
+        "Cold brew bottle open karne ke baad kitne din chalega?",
+        "Daily Brew classic cold brew ka price kitna hai?",
+        "Ghar par cold brew kaise banaye?",
+        "Mera order abhi tak kyun nahi aaya?",
+        "Kya pregnancy mein coffee peena safe hai?"
+      ]
+    }
+  }
+}
